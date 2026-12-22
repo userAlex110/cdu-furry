@@ -17,6 +17,7 @@ import api from "../../../utils/cloudApi";
 import { uploadFile } from "../../../utils/common"
 import { isDemoMode, getDemoCat } from "../../../utils/demo";
 import { loadFilter } from "../../../utils/page";
+import { unlockFirstMeetTicket } from "../../../utils/v1Experience";
 
 const app = getApp();
 
@@ -43,6 +44,8 @@ Page({
     mapPickerLng: 113.2996,
     mapPickerScale: 14,
     demoMode: false,
+    showFirstMeetTicket: false,
+    firstMeetTicket: null,
   },
 
   onLoad: async function (options) {
@@ -318,11 +321,14 @@ Page({
       this.setData({ photos: this.data.photos });
 
       wx.hideLoading();
-      wx.showModal({
-        title: config.text.add_photo.success_tip_title,
-        content: config.text.add_photo.success_tip_content,
-        showCancel: false
-      });
+      const firstMeet = this.tryUnlockFirstMeetTicket(photo && photo.file && photo.file.path);
+      if (!firstMeet) {
+        wx.showModal({
+          title: config.text.add_photo.success_tip_title,
+          content: config.text.add_photo.success_tip_content,
+          showCancel: false
+        });
+      }
     } catch (error) {
       console.error('上传失败:', error);
       wx.showToast({
@@ -387,11 +393,14 @@ Page({
       this.setData({ photos: this.data.photos });
 
       wx.hideLoading();
-      wx.showModal({
-        title: config.text.add_photo.success_tip_title,
-        content: `成功上传 ${photos.length} 张照片`,
-        showCancel: false
-      });
+      const firstMeet = this.tryUnlockFirstMeetTicket(photos[0] && photos[0].file && photos[0].file.path);
+      if (!firstMeet) {
+        wx.showModal({
+          title: config.text.add_photo.success_tip_title,
+          content: `成功上传 ${photos.length} 张照片`,
+          showCancel: false
+        });
+      }
     } catch (error) {
       console.error('批量上传失败:', error);
       wx.showToast({
@@ -555,5 +564,23 @@ Page({
     this.setData({
       showEdit: false
     });
+  },
+
+  tryUnlockFirstMeetTicket(avatarPath) {
+    const cat = this.data.cat;
+    if (!cat || !cat._id) return false;
+    const { isNew, ticket } = unlockFirstMeetTicket(cat, { avatar: avatarPath });
+    if (isNew && ticket) {
+      this.setData({
+        firstMeetTicket: ticket,
+        showFirstMeetTicket: true,
+      });
+      return true;
+    }
+    return false;
+  },
+
+  closeFirstMeetTicket() {
+    this.setData({ showFirstMeetTicket: false });
   },
 })

@@ -1,7 +1,8 @@
 // miniprogram/pages/info/info.js
 import { isManagerAsync } from "../../utils/user";
-import { text as text_cfg, mpcode_img } from "../../config";
+import config, { text as text_cfg, mpcode_img } from "../../config";
 import { showTab } from "../../utils/page";
+import { getAllFirstMeetTickets } from "../../utils/v1Experience";
 
 const share_text = text_cfg.app_name + ' - ' + text_cfg.info.share_tip;
 
@@ -17,6 +18,28 @@ Page({
     friendApps: [],
     friendLinkImgLoaded: false,
     text_cfg: text_cfg,
+    minimalMode: !!config.minimal_mode,
+    tickets: [],
+    showTicketModal: false,
+    activeTicket: null,
+
+    // 第一版极简卡片入口
+    minimalCards: [
+      {
+        icon: "/pages/public/images/info/btn/user.svg",
+        label: "个人主页",
+        path: "/pages/info/userInfo/userInfo",
+      }, {
+        icon: "/pages/public/images/info/btn/feedback.svg",
+        label: "信息反馈",
+        path: "/pages/info/feedback/feedback",
+      }, {
+        icon: "/pages/public/images/info/btn/team.svg",
+        label: "关于我们",
+        path: "/pages/info/devTeam/devTeam",
+        css: "long",
+      }
+    ],
 
     // 卡片，不需要设计绘制卡片图，只需用放图标即可
     cards: [
@@ -189,8 +212,9 @@ Page({
     // 切换自定义tab
     showTab(this);
 
-    // 获取version
+    // 刷新初见纪念票夹
     this.setData({
+      tickets: getAllFirstMeetTickets(),
       version: getApp().globalData.version
     });
 
@@ -294,6 +318,20 @@ Page({
     wx.navigateTo({
       url: to,
     });
+  },
+
+  openTicketByIndex(e) {
+    const idx = e.currentTarget.dataset.index;
+    const ticket = (this.data.tickets || [])[idx];
+    if (!ticket) return;
+    this.setData({
+      activeTicket: ticket,
+      showTicketModal: true,
+    });
+  },
+
+  closeTicketModal() {
+    this.setData({ showTicketModal: false });
   },
 
   clickFriendLink(e) {

@@ -22,11 +22,13 @@
 
 .h-filter-item {
   display: inline-flex;
-  min-height: 64rpx;
-  padding: 6rpx 18rpx;
+  min-height: 60rpx;
+  padding: 6rpx 24rpx;
   font-size: 24rpx;
-  border: 2rpx solid var(--color-gray);
-  transition: color 100ms ease,
+  background: var(--color-surface);
+  border: 1rpx solid rgba(186, 152, 118, 0.22);
+  box-shadow: var(--shadow-hairline);
+  transition: color 150ms ease,
         background-color 200ms ease,
         border-color 200ms ease,
         font-weight 200ms ease;

@@ -98,6 +98,15 @@ module.exports = {
         />
       </view>
 
+      <!-- 核心体验 1：30 分钟偶遇打卡 & 今日饱腹度（非轨迹点模式展示） -->
+      <cat-live-status
+        wx:if="{{currentCat && currentCat._id && !currentCat.isTrajectoryPoint}}"
+        cat-id="{{currentCat._id}}"
+        spot="{{(currentCat.campus || '') + (currentCat.area ? ' · ' + currentCat.area : '')}}"
+        compact="{{true}}"
+        bind:change="onLiveStatusChange"
+      />
+
       <!-- 猫咪基本信息 -->
       <!-- 轨迹点模式：显示拍摄时间和坐标 -->
       <view class="detail-profile" wx:if="{{currentCat.isTrajectoryPoint}}">

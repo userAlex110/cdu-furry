@@ -1,7 +1,8 @@
 {
   "usingComponents": {
     "modifyUserInfo": "/components/modifyUserInfo/modifyUserInfo",
-    "profile-prompt": "/components/profilePrompt/profilePrompt"
+    "profile-prompt": "/components/profilePrompt/profilePrompt",
+    "first-meet-ticket": "/components/firstMeetTicket/firstMeetTicket"
   },
-  "navigationBarTitleText": "添加照片"
+  "navigationBarTitleText": "记录猫猫照片"
 }

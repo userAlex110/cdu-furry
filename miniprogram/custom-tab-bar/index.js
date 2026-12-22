@@ -1,12 +1,18 @@
 import { getGlobalSettings, getCurrentPath } from "../utils/page";
 import { sleep } from "../utils/utils";
 import { checkCanFullTabBar, checkCanUseMap } from "../utils/user";
+import config from "../config";
 import tab from "./tab";
 
+const MINIMAL_TAB_ORDER = ['genealogy', 'map', 'recognize', 'info'];
+
 function getTabBarList() {
-  console.log(tab);
+  if (config.minimal_mode) {
+    return MINIMAL_TAB_ORDER.map(key => tab[key]).filter(Boolean);
+  }
   var list = [];
   for (var key in tab) {
+    if (tab[key].isNavigate) continue;
     list.push(tab[key]);
   }
   return list;
@@ -24,9 +30,22 @@ function isTabPath(path) {
 Component({
   data: {
     list: getTabBarList(),
-    activePath: null
+    activePath: null,
+    color: '#A89A8E',
+    selectedColor: '#7C4D25',
+    showTabBar: true
   },
   async created() {
+    if (config.minimal_mode) {
+      const minimalList = getTabBarList();
+      this.setData({
+        list: minimalList,
+        showTabBar: true,
+      });
+      wx.setStorageSync('tabBarOrder', MINIMAL_TAB_ORDER);
+      return;
+    }
+
     const currentPath = getCurrentPath();
     if (!currentPath) {
       await sleep(100);
@@ -45,7 +64,6 @@ Component({
     const fullTab = settings.fullTab.split(',');
     const ctrlTab = new Map(settings.ctrlTab.split(',').map(i => [i, true]));
     var minTab = fullTab.filter(x => ctrlTab.get(x) === undefined);
-    // console.log("tabBar", ctrlTab, minTab, fullTab);
     // 根据用户类型来确定底Tab
     var order = minTab;
     if (await checkCanFullTabBar() || !order) {
@@ -81,15 +99,22 @@ Component({
   },
   attached() {
     var obj = this.createSelectorQuery();
-    obj.select('.tab-bar').boundingClientRect(function (rect) {
-      console.log('获取tabBar元素的高度', rect.height);
-      wx.setStorageSync('tabBarHeight', rect.height)     // 将获取到的高度设置缓存，以便之后使用
+    obj.select('.tab-bar-wrap').boundingClientRect(function (rect) {
+      if (rect && rect.height) {
+        wx.setStorageSync('tabBarHeight', Math.ceil(rect.height + 16));
+      }
     }).exec();
   },
   methods: {
     async switchTab(e) {
-      const {path} = e.currentTarget.dataset;
+      const { path, navigate } = e.currentTarget.dataset;
       if (path == this.data.activePath) {
+        return;
+      }
+
+      // 分包功能入口（如拍照识猫）：直接跳转
+      if (navigate) {
+        wx.navigateTo({ url: `/${path}` });
         return;
       }
 

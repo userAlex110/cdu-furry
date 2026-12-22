@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 治愈系焦糖猫爪主肉垫 -->
+    <path
+        android:fillColor="#E59B56"
+        android:pathData="M54,53 C42,53 34,62 35,71 C36,78 44,80 54,78 C64,80 72,78 73,71 C74,62 66,53 54,53 Z" />
+    <!-- 四个圆润小脚趾 -->
+    <path
+        android:fillColor="#7C4D25"
+        android:pathData="M34,47 A6.5,8.2 0 1,1 33.99,47 Z" />
+    <path
+        android:fillColor="#E59B56"
+        android:pathData="M46,37 A6.5,8.5 0 1,1 45.99,37 Z" />
+    <path
+        android:fillColor="#E59B56"
+        android:pathData="M62,37 A6.5,8.5 0 1,1 61.99,37 Z" />
+    <path
+        android:fillColor="#7C4D25"
+        android:pathData="M74,47 A6.5,8.2 0 1,1 73.99,47 Z" />
+</vector>
