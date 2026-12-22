@@ -14,8 +14,12 @@ data class CampusCat(
   val habit: String,
   val sterilized: Boolean,
   val popularity: Int,
-  @DrawableRes val photoRes: Int,
-  /** 校园手绘地图归一化坐标 (0f..1f) */
+  @param:DrawableRes val photoRes: Int,
+  /** 照片原始宽高比（宽/高），例如竖屏 3:4 为 0.75f，横屏 4:3 为 1.333f */
+  val photoAspectRatio: Float,
+  /** 用户在手机本地新上传的实拍图路径（如有则优先展示，按原比例不裁切） */
+  val customPhotoPath: String? = null,
+  /** 成都大学实景地图归一化坐标 (0f..1f) */
   val mapX: Float,
   val mapY: Float,
 )
@@ -73,7 +77,7 @@ data class PettingZoneStat(
   val yFraction: Float,
   val safeVotes: Int,
   val dangerVotes: Int,
-  val myVote: String = "", // "safe" | "danger" | ""
+  val myVote: String = "",
 ) {
   val total: Int get() = safeVotes + dangerVotes
   val safePct: Int get() = if (total > 0) (safeVotes * 100 / total) else 0
@@ -115,7 +119,7 @@ data class PettingHeatmapData(
 data class FirstMeetTicket(
   val catId: String,
   val catName: String,
-  @DrawableRes val photoRes: Int,
+  @param:DrawableRes val photoRes: Int,
   val spot: String,
   val character: String,
   val meetDate: String,

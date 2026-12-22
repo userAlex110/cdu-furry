@@ -90,8 +90,8 @@ fun ProfileScreen(
       .background(CreamColors.Background)
       .statusBarsPadding()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 20.dp)
-      .padding(bottom = 112.dp),
+      .padding(horizontal = 16.dp)
+      .padding(bottom = 92.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     Spacer(Modifier.height(22.dp))
@@ -107,9 +107,9 @@ fun ProfileScreen(
         .border(3.dp, Color.White, CircleShape),
     )
     Spacer(Modifier.height(12.dp))
-    Text("笃行猫谱", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
+    Text("成大猫谱", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
     Spacer(Modifier.height(4.dp))
-    Text("v1.0.0 奶油极简版 · 记录校园猫猫的成长轨迹", fontSize = 12.sp, color = CreamColors.InkMuted)
+    Text("v1.1.0 奶油极简版 · 成都大学校园猫咪图鉴", fontSize = 12.sp, color = CreamColors.InkMuted)
 
     Spacer(Modifier.height(20.dp))
 

@@ -31,9 +31,9 @@ android-app/app/src/main/kotlin/com/example/duxingmaopu/
     ├── components/
     │   └── CoreExperienceComponents.kt # 三大核心体验组件（偶遇饱腹卡/手绘猫热力图/电影票根）
     └── screens/
-        ├── CatGenealogyScreen.kt       # 猫谱首页（搜索、花色筛选、奶油大圆角猫卡）
-        ├── CatDetailScreen.kt          # 猫猫档案详情页（内嵌偶遇卡、热力图、相册打卡）
-        ├── CampusMapScreen.kt          # 交互式手绘校园喵地图（双指缩放、实时呼吸光圈、底部抽屉）
+        ├── CatGenealogyScreen.kt       # 猫谱首页（小红书风双列不裁切原比例高清瀑布流、搜索、花色筛选）
+        ├── CatDetailScreen.kt          # 猫猫档案详情页（原比例大图、偶遇饱腹卡、撸猫热力图、相册原比例上传）
+        ├── CampusMapScreen.kt          # 成都大学高清实景喵地图（2000×1508 实景图、双指缩放、地标一键飞转、不失真定位图钉）
         ├── RecognizeScreen.kt          # 拍照识猫（原生相机/相册选图 + 候选匹配 + 一键领票根）
         └── ProfileScreen.kt            # 我的（数据卡 + 横滑初见票夹）
 ```

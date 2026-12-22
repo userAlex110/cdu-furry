@@ -3,10 +3,12 @@ package com.example.duxingmaopu
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -56,10 +57,10 @@ import com.example.duxingmaopu.ui.screens.ProfileScreen
 import com.example.duxingmaopu.ui.screens.RecognizeScreen
 import com.example.duxingmaopu.ui.theme.CreamColors
 
-private enum class BottomTab(val label: String, val icon: ImageVector, val accent: Boolean = false) {
+private enum class BottomTab(val label: String, val icon: ImageVector) {
   GENEALOGY("猫谱", Icons.Rounded.Pets),
   MAP("喵地图", Icons.Rounded.Map),
-  RECOGNIZE("识猫", Icons.Rounded.CameraAlt, accent = true),
+  RECOGNIZE("识猫", Icons.Rounded.CameraAlt),
   PROFILE("我的", Icons.Rounded.Person),
 }
 
@@ -114,8 +115,16 @@ fun MainNavigation() {
             Toast.LENGTH_SHORT,
           ).show()
         },
-        onOpenTicket = { incrementPhoto ->
-          val (isNew, ticket) = repository.unlockFirstMeetTicket(activeDetailCat.id, incrementPhoto)
+        onPhotoUploaded = { uriString, ratio ->
+          repository.updateCatCustomPhoto(activeDetailCat.id, uriString, ratio)
+          val (isNew, ticket) = repository.unlockFirstMeetTicket(activeDetailCat.id, incrementPhoto = true)
+          if (ticket != null) {
+            isNewTicket = isNew
+            activeTicket = ticket
+          }
+        },
+        onOpenTicket = {
+          val (isNew, ticket) = repository.unlockFirstMeetTicket(activeDetailCat.id, incrementPhoto = false)
           if (ticket != null) {
             isNewTicket = isNew
             activeTicket = ticket
@@ -125,7 +134,7 @@ fun MainNavigation() {
     } else {
       Crossfade(
         targetState = currentTab,
-        animationSpec = tween(220),
+        animationSpec = tween(180),
         label = "tabCrossfade",
       ) { tab ->
         when (tab) {
@@ -138,7 +147,7 @@ fun MainNavigation() {
             onSelectCatDetail = { detailCatId = it.id },
             onRecordEncounter = { catId, moodKey ->
               repository.recordEncounter(catId, moodKey)
-              Toast.makeText(context, "已记录偶遇，地图气泡已点亮 ✨", Toast.LENGTH_SHORT).show()
+              Toast.makeText(context, "已记录偶遇，成大地图气泡已点亮 ✨", Toast.LENGTH_SHORT).show()
             },
             onRecordFeeding = { catId ->
               repository.recordFeeding(catId)
@@ -166,14 +175,14 @@ fun MainNavigation() {
         }
       }
 
-      // 悬浮奶油胶囊底部导航栏（与微信小程序 custom-tab-bar 1:1 呼应）
+      // 精调比例的悬浮奶油底栏：56dp 纤薄高度 + 四栏对称节奏 + 紧贴手势条安全区
       CreamFloatingTabBar(
         currentTab = currentTab,
         onSelectTab = { currentTab = it },
         modifier = Modifier
           .align(Alignment.BottomCenter)
           .navigationBarsPadding()
-          .padding(horizontal = 18.dp, vertical = 12.dp),
+          .padding(start = 22.dp, end = 22.dp, bottom = 8.dp),
       )
     }
 
@@ -207,55 +216,63 @@ private fun CreamFloatingTabBar(
   Surface(
     modifier = modifier
       .fillMaxWidth()
-      .height(66.dp),
-    shape = RoundedCornerShape(999.dp),
-    color = Color(0xF5FFFDF9),
-    border = BorderStroke(1.dp, CreamColors.Border),
-    shadowElevation = 10.dp,
+      .height(56.dp),
+    shape = RoundedCornerShape(28.dp),
+    color = Color(0xF7FFFDF9),
+    border = BorderStroke(0.8.dp, CreamColors.Border),
+    shadowElevation = 8.dp,
   ) {
     Row(
       modifier = Modifier
         .fillMaxSize()
-        .padding(horizontal = 8.dp),
+        .padding(horizontal = 6.dp, vertical = 5.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.SpaceEvenly,
+      horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
       BottomTab.entries.forEach { tab ->
         val selected = tab == currentTab
-        val pillModifier = Modifier
-          .weight(1f)
-          .padding(horizontal = 4.dp)
-          .height(50.dp)
-          .clip(RoundedCornerShape(999.dp))
-          .let { m ->
-            when {
-              tab.accent -> m.background(Brush.linearGradient(listOf(Color(0xFFF3BA7D), CreamColors.PrimaryDeep)))
-              selected -> m.background(CreamColors.PrimaryLight)
-              else -> m
-            }
-          }
-          .clickable {
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onSelectTab(tab)
-          }
+        val bgColor by animateColorAsState(
+          targetValue = if (selected) CreamColors.PrimaryLight else Color.Transparent,
+          animationSpec = tween(180),
+          label = "tabBg",
+        )
+        val tintColor by animateColorAsState(
+          targetValue = if (selected) CreamColors.PrimaryText else CreamColors.InkMuted,
+          animationSpec = tween(180),
+          label = "tabTint",
+        )
 
         Column(
-          modifier = pillModifier,
+          modifier = Modifier
+            .weight(1f)
+            .fillMaxSize()
+            .clip(RoundedCornerShape(22.dp))
+            .background(bgColor)
+            .clickable(
+              interactionSource = remember { MutableInteractionSource() },
+              indication = null,
+            ) {
+              if (!selected) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onSelectTab(tab)
+              }
+            },
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.Center,
         ) {
-          val tint = when {
-            tab.accent -> Color.White
-            selected -> CreamColors.PrimaryText
-            else -> CreamColors.InkMuted
-          }
-          Icon(tab.icon, contentDescription = tab.label, tint = tint, modifier = Modifier.size(21.dp))
-          Spacer(Modifier.height(2.dp))
+          Icon(
+            imageVector = tab.icon,
+            contentDescription = tab.label,
+            tint = tintColor,
+            modifier = Modifier.size(20.dp),
+          )
+          Spacer(Modifier.height(1.dp))
           Text(
             text = tab.label,
             fontSize = 10.sp,
-            fontWeight = if (selected || tab.accent) FontWeight.Bold else FontWeight.Medium,
-            color = tint,
+            lineHeight = 12.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = tintColor,
           )
         }
       }

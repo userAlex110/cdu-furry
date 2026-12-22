@@ -129,8 +129,8 @@ fun RecognizeScreen(
       .background(CreamColors.Background)
       .statusBarsPadding()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 20.dp)
-      .padding(bottom = 112.dp)
+      .padding(horizontal = 16.dp)
+      .padding(bottom = 92.dp)
   ) {
     Spacer(Modifier.height(14.dp))
     Text("拍照识猫", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)

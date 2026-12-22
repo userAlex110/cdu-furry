@@ -33,18 +33,18 @@ data class MaopuUiState(
 
 class CatRepository(context: Context) {
   private val appContext = context.applicationContext
-  private val prefs = appContext.getSharedPreferences("duxing_maopu_v1_store", Context.MODE_PRIVATE)
+  private val prefs = appContext.getSharedPreferences("cdu_maopu_v2_store", Context.MODE_PRIVATE)
 
+  // 成都大学（十陵校区）真实地标坐标（严格对齐 2000×1508 高清实景图）+ 混合横/竖屏原比例高清实拍
   private val baseCats = listOf(
-    CampusCat("demo-cat-1", "大橘", "南校园", "北门花坛", "2023-01", "橘猫", "公", "亲人爱蹭", "喜欢在花坛石阶晒太阳", true, 128, R.drawable.cat_orange, 0.28f, 0.24f),
-    CampusCat("demo-cat-2", "三花", "南校园", "法学院草坪", "2022-06", "三花", "母", "文静优雅", "爱躲在灌木丛边午睡", true, 96, R.drawable.cat_calico, 0.66f, 0.34f),
-    CampusCat("demo-cat-3", "小黑", "南校园", "荣光堂", "2023-03", "黑猫", "公", "高冷警觉", "傍晚出来巡逻，慢热型", true, 82, R.drawable.cat_black, 0.48f, 0.56f),
-    CampusCat("demo-cat-4", "小白", "南校园", "图书馆广场", "2024-01", "白猫", "母", "超级粘人", "见人就翻肚皮求摸下巴", false, 145, R.drawable.cat_white, 0.34f, 0.46f),
-    CampusCat("demo-cat-5", "奶茶", "南校园", "英东体育场", "2023-09", "橘白", "公", "干饭达人", "听见撕罐头声百米冲刺", true, 112, R.drawable.cat_orange, 0.76f, 0.66f),
-    CampusCat("demo-cat-6", "芝麻", "南校园", "园东湖", "2022-11", "黑猫", "母", "活泼好动", "喜欢在湖边草地追蝴蝶", true, 88, R.drawable.cat_black, 0.72f, 0.19f),
-    CampusCat("demo-cat-7", "年糕", "南校园", "逸夫楼", "2024-02", "白猫", "母", "软糯温顺", "常在教学楼门廊打盹", false, 118, R.drawable.cat_white, 0.22f, 0.68f),
-    CampusCat("demo-cat-8", "团子", "南校园", "第一教学楼", "2023-07", "狸花", "公", "淡定佛系", "下课铃响准时蹲守楼梯口", true, 102, R.drawable.cat_tabby, 0.54f, 0.76f),
-    CampusCat("demo-cat-9", "蓝莓", "南校园", "怀士堂", "2023-04", "蓝猫", "公", "机灵好奇", "会歪头看路过的同学", true, 108, R.drawable.cat_blue, 0.46f, 0.30f),
+    CampusCat("cdu-cat-1", "大橘", "成都大学", "图书馆南侧台阶", "2023-03", "橘猫", "公", "亲人爱蹭", "午后常在图书馆台阶晒太阳", true, 128, R.drawable.cat_hd_orange_v, 0.75f, null, 0.630f, 0.440f),
+    CampusCat("cdu-cat-2", "三花", "成都大学", "翠鸣湖·博物馆草坪", "2022-06", "三花", "母", "文静优雅", "爱在翠鸣湖畔树荫下打盹", true, 96, R.drawable.cat_hd_calico_h, 1.333f, null, 0.370f, 0.755f),
+    CampusCat("cdu-cat-3", "小黑", "成都大学", "鹿鸣湖木栈道", "2023-05", "黑猫", "公", "高冷慢热", "傍晚常在鹿鸣湖和美术馆旁巡逻", true, 84, R.drawable.cat_hd_black_h, 1.333f, null, 0.785f, 0.240f),
+    CampusCat("cdu-cat-4", "小白", "成都大学", "大运广场石凳", "2024-01", "白猫", "母", "超级粘人", "见人就翻肚皮求摸下巴", false, 145, R.drawable.cat_hd_white_v, 0.75f, null, 0.625f, 0.525f),
+    CampusCat("cdu-cat-5", "团子", "成都大学", "第一运动场外廊", "2023-07", "狸花", "公", "淡定佛系", "晚自习下课准时在体育馆路口蹲守", true, 106, R.drawable.cat_hd_tabby_v, 0.75f, null, 0.575f, 0.765f),
+    CampusCat("cdu-cat-6", "奶茶", "成都大学", "1#食堂·新空间广场", "2023-09", "橘白", "公", "干饭达人", "听见撕猫条声音立刻小跑过来", true, 118, R.drawable.cat_hd_orange2_v, 0.75f, null, 0.470f, 0.665f),
+    CampusCat("cdu-cat-7", "蓝莓", "成都大学", "鹤鸣湖荷花亭", "2022-11", "蓝猫", "母", "慵懒温柔", "喜欢在鹤鸣湖木椅上赏花晒太阳", true, 92, R.drawable.cat_hd_blue_h, 1.333f, null, 0.175f, 0.905f),
+    CampusCat("cdu-cat-8", "年糕", "成都大学", "5#食堂·9#教学楼", "2024-02", "白猫", "母", "软糯温顺", "喜欢趴在 9 教连廊里晒午后暖阳", false, 112, R.drawable.cat_hd_white_v, 0.75f, null, 0.495f, 0.395f),
   )
 
   private val _state = MutableStateFlow(loadInitialState())
@@ -53,17 +53,51 @@ class CatRepository(context: Context) {
   private fun todayStr(): String = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(Date())
 
   private fun loadInitialState(): MaopuUiState {
+    val cats = loadCatsWithCustomPhotos()
     val liveMap = loadLiveMap()
     val heatmapMap = loadHeatmapMap()
     val tickets = loadTickets()
     val photoCount = prefs.getInt("photo_count_total", 36)
     return MaopuUiState(
-      cats = baseCats,
+      cats = cats,
       liveMap = liveMap,
       heatmapMap = heatmapMap,
       tickets = tickets,
       photoCountTotal = photoCount,
     )
+  }
+
+  private fun loadCatsWithCustomPhotos(): List<CampusCat> {
+    val saved = prefs.getString("custom_photos_json", null) ?: return baseCats
+    val overrides = mutableMapOf<String, Pair<String, Float>>()
+    runCatching {
+      val root = JSONObject(saved)
+      root.keys().forEach { catId ->
+        val o = root.getJSONObject(catId)
+        val path = o.optString("path", "")
+        val ratio = o.optDouble("ratio", 0.75).toFloat()
+        if (path.isNotEmpty()) overrides[catId] = path to ratio
+      }
+    }
+    return baseCats.map { cat ->
+      val ov = overrides[cat.id]
+      if (ov != null) cat.copy(customPhotoPath = ov.first, photoAspectRatio = ov.second) else cat
+    }
+  }
+
+  fun updateCatCustomPhoto(catId: String, localPath: String, aspectRatio: Float) {
+    val saved = prefs.getString("custom_photos_json", null)
+    val root = runCatching { if (saved != null) JSONObject(saved) else JSONObject() }.getOrDefault(JSONObject())
+    root.put(catId, JSONObject().apply {
+      put("path", localPath)
+      put("ratio", aspectRatio.toDouble())
+    })
+    prefs.edit().putString("custom_photos_json", root.toString()).apply()
+
+    val updatedCats = _state.value.cats.map { cat ->
+      if (cat.id == catId) cat.copy(customPhotoPath = localPath, photoAspectRatio = aspectRatio) else cat
+    }
+    _state.value = _state.value.copy(cats = updatedCats)
   }
 
   // ==================== 1. 实时偶遇 & 防喂撑饱腹度 ====================
@@ -72,10 +106,10 @@ class CatRepository(context: Context) {
     val today = todayStr()
     val now = System.currentTimeMillis()
     val defaults = mutableMapOf(
-      "demo-cat-1" to CatLiveStatus("demo-cat-1", today, 2, 3, now - 42 * 60000L, now - 11 * 60000L, "☀️ 正在晒太阳", "北门花坛"),
-      "demo-cat-2" to CatLiveStatus("demo-cat-2", today, 3, 3, now - 18 * 60000L, now - 22 * 60000L, "💤 睡大觉勿扰", "法学院草坪"),
-      "demo-cat-4" to CatLiveStatus("demo-cat-4", today, 1, 3, now - 90 * 60000L, now - 6 * 60000L, "🐾 巡逻散步中", "图书馆广场"),
-      "demo-cat-5" to CatLiveStatus("demo-cat-5", today, 3, 3, now - 35 * 60000L, now - 45 * 60000L, "🥣 正在干饭", "英东体育场"),
+      "cdu-cat-1" to CatLiveStatus("cdu-cat-1", today, 2, 3, now - 42 * 60000L, now - 9 * 60000L, "☀️ 正在晒太阳", "图书馆南侧台阶"),
+      "cdu-cat-2" to CatLiveStatus("cdu-cat-2", today, 3, 3, now - 18 * 60000L, now - 21 * 60000L, "💤 睡大觉勿扰", "翠鸣湖·博物馆草坪"),
+      "cdu-cat-4" to CatLiveStatus("cdu-cat-4", today, 1, 3, now - 85 * 60000L, now - 5 * 60000L, "🐾 巡逻散步中", "大运广场石凳"),
+      "cdu-cat-6" to CatLiveStatus("cdu-cat-6", today, 3, 3, now - 30 * 60000L, now - 40 * 60000L, "🥣 正在干饭", "1#食堂·新空间广场"),
     )
     baseCats.forEach { cat ->
       defaults.putIfAbsent(cat.id, CatLiveStatus(cat.id, today, 0, 3, 0L, 0L, "", cat.area))
@@ -154,10 +188,10 @@ class CatRepository(context: Context) {
 
   private fun defaultHeatmap(catId: String): PettingHeatmapData {
     val presets: Map<String, List<Pair<Int, Int>>> = mapOf(
-      "demo-cat-1" to listOf(18 to 1, 27 to 1, 14 to 4, 3 to 19, 2 to 11),
-      "demo-cat-2" to listOf(15 to 2, 12 to 3, 9 to 7, 1 to 14, 2 to 13),
-      "demo-cat-3" to listOf(8 to 6, 11 to 4, 5 to 8, 1 to 18, 1 to 15),
-      "demo-cat-4" to listOf(24 to 1, 30 to 0, 21 to 2, 10 to 8, 6 to 9),
+      "cdu-cat-1" to listOf(18 to 1, 27 to 1, 14 to 4, 3 to 19, 2 to 11),
+      "cdu-cat-2" to listOf(15 to 2, 12 to 3, 9 to 7, 1 to 14, 2 to 13),
+      "cdu-cat-3" to listOf(8 to 6, 11 to 4, 5 to 8, 1 to 18, 1 to 15),
+      "cdu-cat-4" to listOf(24 to 1, 30 to 0, 21 to 2, 10 to 8, 6 to 9),
     )
     val h = catId.hashCode().let { if (it < 0) -it else it }
     val p = presets[catId] ?: listOf(
@@ -252,8 +286,8 @@ class CatRepository(context: Context) {
     if (saved == null) {
       val now = System.currentTimeMillis()
       val seeds = listOf(
-        FirstMeetTicket("demo-cat-1", "大橘", R.drawable.cat_orange, "南校园 · 北门花坛", "亲人爱蹭 · 喜欢晒太阳", todayStr(), 47, "阳光刚好，毛茸茸的相遇值得珍藏", now - 3600000L * 4),
-        FirstMeetTicket("demo-cat-4", "小白", R.drawable.cat_white, "南校园 · 图书馆广场", "超级粘人 · 爱翻肚皮", todayStr(), 63, "在校园的转角，收获一声软绵绵的喵", now - 3600000L * 20),
+        FirstMeetTicket("cdu-cat-1", "大橘", R.drawable.cat_hd_orange_v, "成都大学 · 图书馆南侧台阶", "亲人爱蹭 · 橘猫", todayStr(), 47, "阳光刚好，毛茸茸的相遇值得珍藏", now - 3600000L * 4),
+        FirstMeetTicket("cdu-cat-4", "小白", R.drawable.cat_hd_white_v, "成都大学 · 大运广场石凳", "超级粘人 · 白猫", todayStr(), 63, "在成大的转角，收获一声软绵绵的喵", now - 3600000L * 20),
       )
       saveTickets(seeds)
       return seeds
@@ -264,13 +298,13 @@ class CatRepository(context: Context) {
       for (i in 0 until arr.length()) {
         val o = arr.getJSONObject(i)
         val catId = o.getString("catId")
-        val photoRes = baseCats.find { it.id == catId }?.photoRes ?: R.drawable.cat_orange
+        val photoRes = baseCats.find { it.id == catId }?.photoRes ?: R.drawable.cat_hd_orange_v
         list.add(
           FirstMeetTicket(
             catId = catId,
             catName = o.getString("catName"),
             photoRes = photoRes,
-            spot = o.optString("spot", "校园偶遇"),
+            spot = o.optString("spot", "成都大学"),
             character = o.optString("character", "校园自由居民"),
             meetDate = o.optString("meetDate", todayStr()),
             serialNo = o.optInt("serialNo", 1),
@@ -300,9 +334,8 @@ class CatRepository(context: Context) {
     prefs.edit().putString("tickets_json", arr.toString()).apply()
   }
 
-  /** 解锁或查询某只猫的初见纪念票根，返回 Pair(isNew, ticket) */
   fun unlockFirstMeetTicket(catId: String, incrementPhoto: Boolean = false): Pair<Boolean, FirstMeetTicket?> {
-    val cat = baseCats.find { it.id == catId } ?: return false to null
+    val cat = _state.value.cats.find { it.id == catId } ?: return false to null
     if (incrementPhoto) {
       val nextPhotos = _state.value.photoCountTotal + 1
       prefs.edit().putInt("photo_count_total", nextPhotos).apply()
@@ -315,7 +348,7 @@ class CatRepository(context: Context) {
     val serialNo = (cat.popularity / 2 + 12).coerceIn(18, 999)
     val quotes = listOf(
       "阳光刚好，毛茸茸的相遇值得珍藏",
-      "在校园的转角，收获一声软绵绵的喵",
+      "在成大的转角，收获一声软绵绵的喵",
       "今天份的好运，是被小猫允许靠近",
       "镜头定格的不只是小猫，还有此刻的微风",
     )
@@ -336,7 +369,6 @@ class CatRepository(context: Context) {
     return true to ticket
   }
 
-  /** 将高清奶油风初见票根渲染为 Bitmap 并保存到手机系统相册（Pictures/DuxingMaopu） */
   fun saveTicketToGallery(ticket: FirstMeetTicket): Boolean {
     return runCatching {
       val w = 1080
@@ -345,11 +377,9 @@ class CatRepository(context: Context) {
       val c = Canvas(bmp)
       val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-      // 奶油外底色
       paint.color = 0xFFFAF6F0.toInt()
       c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
 
-      // 主白卡片
       val cardRect = RectF(64f, 84f, w - 64f, h - 84f)
       paint.color = 0xFFFFFDF9.toInt()
       c.drawRoundRect(cardRect, 64f, 64f, paint)
@@ -359,7 +389,6 @@ class CatRepository(context: Context) {
       c.drawRoundRect(cardRect, 64f, 64f, paint)
       paint.style = Paint.Style.FILL
 
-      // 顶部杏仁奶条
       val topBarPath = Path().apply {
         addRoundRect(RectF(64f, 84f, w - 64f, 224f), floatArrayOf(64f, 64f, 64f, 64f, 0f, 0f, 0f, 0f), Path.Direction.CW)
       }
@@ -373,7 +402,6 @@ class CatRepository(context: Context) {
       paint.textAlign = Paint.Align.RIGHT
       c.drawText(ticket.serialText, w - 120f, 168f, paint)
 
-      // 圆形猫咪照片
       val cx = w / 2f
       val cy = 470f
       val r = 188f
@@ -391,7 +419,6 @@ class CatRepository(context: Context) {
         c.restore()
       }
 
-      // 猫名与序号文案
       paint.textAlign = Paint.Align.CENTER
       paint.color = 0xFF3D312A.toInt()
       paint.textSize = 76f
@@ -408,7 +435,6 @@ class CatRepository(context: Context) {
       paint.typeface = Typeface.DEFAULT
       c.drawText(ticket.character, cx, 922f, paint)
 
-      // 锯齿虚线 + 左右半圆缺口
       val dashY = 1020f
       paint.style = Paint.Style.STROKE
       paint.strokeWidth = 5f
@@ -421,7 +447,6 @@ class CatRepository(context: Context) {
       c.drawCircle(64f, dashY, 38f, paint)
       c.drawCircle(w - 64f, dashY, 38f, paint)
 
-      // 相遇信息
       paint.textAlign = Paint.Align.LEFT
       paint.color = 0xFFA89A8E.toInt()
       paint.textSize = 32f
@@ -432,9 +457,8 @@ class CatRepository(context: Context) {
       paint.textSize = 44f
       paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
       c.drawText(ticket.meetDate, 128f, 1192f, paint)
-      c.drawText(ticket.spot.take(11), 560f, 1192f, paint)
+      c.drawText(ticket.spot.take(12), 560f, 1192f, paint)
 
-      // 暖心语录盒
       paint.color = 0xFFFAF6F0.toInt()
       c.drawRoundRect(RectF(120f, 1264f, w - 120f, 1384f), 32f, 32f, paint)
       paint.textAlign = Paint.Align.CENTER
@@ -443,17 +467,16 @@ class CatRepository(context: Context) {
       paint.typeface = Typeface.DEFAULT
       c.drawText("“${ticket.quote}”", cx, 1336f, paint)
 
-      // 页脚认证
       paint.textAlign = Paint.Align.LEFT
       paint.color = 0xFFB4A597.toInt()
       paint.textSize = 30f
-      c.drawText("笃行猫谱 · 校园猫咪记忆馆", 128f, 1476f, paint)
+      c.drawText("成大猫谱 · 成都大学猫咪记忆馆", 128f, 1476f, paint)
       paint.textAlign = Paint.Align.RIGHT
       paint.color = 0xFF945D29.toInt()
       paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
       c.drawText("🐾 初见认证", w - 128f, 1476f, paint)
 
-      val fileName = "duxing_ticket_${ticket.catId}_${System.currentTimeMillis()}.png"
+      val fileName = "cdu_ticket_${ticket.catId}_${System.currentTimeMillis()}.png"
       val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
