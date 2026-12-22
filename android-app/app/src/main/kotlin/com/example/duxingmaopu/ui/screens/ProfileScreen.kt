@@ -63,7 +63,7 @@ fun ProfileScreen(
       onDismissRequest = { showAboutDialog = false },
       containerColor = CreamColors.Surface,
       shape = RoundedCornerShape(28.dp),
-      title = { Text("笃行猫谱 · 奶油极简版", fontWeight = FontWeight.Bold, color = CreamColors.InkMain) },
+      title = { Text("我的足迹", fontWeight = FontWeight.Bold, color = CreamColors.InkMain) },
       text = {
         Text(
           "与微信小程序共用同一套「奶油治愈极简风」视觉语言与三大核心体验：\n\n" +
@@ -98,18 +98,18 @@ fun ProfileScreen(
 
     // 品牌徽标与名字
     Image(
-      painter = painterResource(id = R.drawable.app_brand_logo),
-      contentDescription = "笃行猫谱",
+      painter = painterResource(id = R.drawable.ic_launcher_foreground),
+      contentDescription = "成大毛茸茸",
       contentScale = ContentScale.Crop,
       modifier = Modifier
         .size(84.dp)
         .clip(CircleShape)
-        .border(3.dp, Color.White, CircleShape),
+        .background(CreamColors.PrimaryLight).border(3.dp, Color.White, CircleShape),
     )
     Spacer(Modifier.height(12.dp))
-    Text("成大猫谱", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
+    Text("成大毛茸茸", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
     Spacer(Modifier.height(4.dp))
-    Text("v1.1.0 奶油极简版 · 成都大学校园猫咪图鉴", fontSize = 12.sp, color = CreamColors.InkMuted)
+    Text("成都大学校园猫咪图鉴", fontSize = 12.sp, color = CreamColors.InkMuted)
 
     Spacer(Modifier.height(20.dp))
 
@@ -206,7 +206,7 @@ fun ProfileScreen(
           }
         } else {
           Text(
-            "去猫谱拍下第一张猫猫照片，解锁你的专属初见票根吧 ✨",
+            "从相册选一张猫咪照片，解锁你的专属初见票根吧 ✨",
             fontSize = 13.sp,
             color = CreamColors.InkSecondary,
             textAlign = TextAlign.Center,
@@ -238,7 +238,7 @@ fun ProfileScreen(
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Column {
-          Text("关于笃行猫谱 · 安卓双端版", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = CreamColors.InkMain)
+          Text("关于成大毛茸茸", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = CreamColors.InkMain)
           Spacer(Modifier.height(3.dp))
           Text("查看三大核心体验说明与云端同步方案", fontSize = 12.sp, color = CreamColors.InkMuted)
         }

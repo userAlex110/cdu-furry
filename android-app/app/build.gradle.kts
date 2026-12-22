@@ -9,6 +9,7 @@ android {
   compileSdk = 36
   defaultConfig {
     applicationId = "com.cdufurry.maopu"
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     minSdk = 24
     targetSdk = 36
     versionCode = 1

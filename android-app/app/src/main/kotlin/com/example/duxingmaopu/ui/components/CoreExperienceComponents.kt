@@ -783,7 +783,7 @@ fun FirstMeetTicketDialog(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                Text("笃行猫谱 · 校园猫咪记忆馆", fontSize = 11.sp, color = CreamColors.InkMuted)
+                Text("成大毛茸茸 · 校园猫咪记忆馆", fontSize = 11.sp, color = CreamColors.InkMuted)
                 Box(
                   modifier = Modifier
                     .rotate(-4f)

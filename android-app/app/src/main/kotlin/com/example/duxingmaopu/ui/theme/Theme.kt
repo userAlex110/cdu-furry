@@ -100,7 +100,7 @@ private val CreamShapes = Shapes(
 )
 
 @Composable
-fun DuxingMaopuTheme(content: @Composable () -> Unit) {
+fun CDUFurryTheme(content: @Composable () -> Unit) {
   MaterialTheme(
     colorScheme = CreamColorScheme,
     typography = CreamTypography,

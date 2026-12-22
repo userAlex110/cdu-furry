@@ -35,16 +35,16 @@ class CatRepository(context: Context) {
   private val appContext = context.applicationContext
   private val prefs = appContext.getSharedPreferences("cdu_maopu_v2_store", Context.MODE_PRIVATE)
 
-  // 成都大学（十陵校区）真实地标坐标（严格对齐 2000×1508 高清实景图）+ 混合横/竖屏原比例高清实拍
+  val campus = Campus(appContext)
   private val baseCats = listOf(
-    CampusCat("cdu-cat-1", "大橘", "成都大学", "图书馆南侧台阶", "2023-03", "橘猫", "公", "亲人爱蹭", "午后常在图书馆台阶晒太阳", true, 128, R.drawable.cat_hd_orange_v, 0.75f, null, 0.630f, 0.440f),
-    CampusCat("cdu-cat-2", "三花", "成都大学", "翠鸣湖·博物馆草坪", "2022-06", "三花", "母", "文静优雅", "爱在翠鸣湖畔树荫下打盹", true, 96, R.drawable.cat_hd_calico_h, 1.333f, null, 0.370f, 0.755f),
-    CampusCat("cdu-cat-3", "小黑", "成都大学", "鹿鸣湖木栈道", "2023-05", "黑猫", "公", "高冷慢热", "傍晚常在鹿鸣湖和美术馆旁巡逻", true, 84, R.drawable.cat_hd_black_h, 1.333f, null, 0.785f, 0.240f),
-    CampusCat("cdu-cat-4", "小白", "成都大学", "大运广场石凳", "2024-01", "白猫", "母", "超级粘人", "见人就翻肚皮求摸下巴", false, 145, R.drawable.cat_hd_white_v, 0.75f, null, 0.625f, 0.525f),
-    CampusCat("cdu-cat-5", "团子", "成都大学", "第一运动场外廊", "2023-07", "狸花", "公", "淡定佛系", "晚自习下课准时在体育馆路口蹲守", true, 106, R.drawable.cat_hd_tabby_v, 0.75f, null, 0.575f, 0.765f),
-    CampusCat("cdu-cat-6", "奶茶", "成都大学", "1#食堂·新空间广场", "2023-09", "橘白", "公", "干饭达人", "听见撕猫条声音立刻小跑过来", true, 118, R.drawable.cat_hd_orange2_v, 0.75f, null, 0.470f, 0.665f),
-    CampusCat("cdu-cat-7", "蓝莓", "成都大学", "鹤鸣湖荷花亭", "2022-11", "蓝猫", "母", "慵懒温柔", "喜欢在鹤鸣湖木椅上赏花晒太阳", true, 92, R.drawable.cat_hd_blue_h, 1.333f, null, 0.175f, 0.905f),
-    CampusCat("cdu-cat-8", "年糕", "成都大学", "5#食堂·9#教学楼", "2024-02", "白猫", "母", "软糯温顺", "喜欢趴在 9 教连廊里晒午后暖阳", false, 112, R.drawable.cat_hd_white_v, 0.75f, null, 0.495f, 0.395f),
+    CampusCat("cdu-cat-1", "大橘", "成都大学", "图书馆南侧台阶", "2023-03", "橘猫", "公", "亲人爱蹭", "午后常在图书馆台阶晒太阳", true, 128, R.drawable.cat_hd_orange_v, 0.75f, null, sites[0].nx, sites[0].ny),
+    CampusCat("cdu-cat-2", "三花", "成都大学", "嘤鸣湖·博物馆草坪", "2022-06", "三花", "母", "文静优雅", "爱在嘤鸣湖畔树荫下打盹", true, 96, R.drawable.cat_hd_calico_h, 1.333f, null, sites[1].nx, sites[1].ny),
+    CampusCat("cdu-cat-3", "小黑", "成都大学", "鹿鸣湖木栈道", "2023-05", "黑猫", "公", "高冷慢热", "傍晚常在鹿鸣湖和美术馆旁巡逻", true, 84, R.drawable.cat_hd_black_h, 1.333f, null, sites[2].nx, sites[2].ny),
+    CampusCat("cdu-cat-4", "小白", "成都大学", "大运广场石凳", "2024-01", "白猫", "母", "超级粘人", "见人就翻肚皮求摸下巴", false, 145, R.drawable.cat_hd_white_v, 0.75f, null, sites[3].nx, sites[3].ny),
+    CampusCat("cdu-cat-5", "团子", "成都大学", "第一运动场外廊", "2023-07", "狸花", "公", "淡定佛系", "晚自习下课准时在体育馆路口蹲守", true, 106, R.drawable.cat_hd_tabby_v, 0.75f, null, sites[4].nx, sites[4].ny),
+    CampusCat("cdu-cat-6", "奶茶", "成都大学", "1#食堂·新空间广场", "2023-09", "橘白", "公", "干饭达人", "听见撕猫条声音立刻小跑过来", true, 118, R.drawable.cat_hd_orange2_v, 0.75f, null, sites[5].nx, sites[5].ny),
+    CampusCat("cdu-cat-7", "蓝莓", "成都大学", "鹤鸣湖荷花亭", "2022-11", "蓝猫", "母", "慵懒温柔", "喜欢在鹤鸣湖木椅上赏花晒太阳", true, 92, R.drawable.cat_hd_blue_h, 1.333f, null, sites[6].nx, sites[6].ny),
+    CampusCat("cdu-cat-8", "年糕", "成都大学", "5#食堂·9#教学楼", "2024-02", "白猫", "母", "软糯温顺", "喜欢趴在 9 教连廊里晒午后暖阳", false, 112, R.drawable.cat_hd_white_v, 0.75f, null, sites[7].nx, sites[7].ny),
   )
 
   private val _state = MutableStateFlow(loadInitialState())
@@ -69,35 +69,34 @@ class CatRepository(context: Context) {
 
   private fun loadCatsWithCustomPhotos(): List<CampusCat> {
     val saved = prefs.getString("custom_photos_json", null) ?: return baseCats
-    val overrides = mutableMapOf<String, Pair<String, Float>>()
-    runCatching {
-      val root = JSONObject(saved)
-      root.keys().forEach { catId ->
-        val o = root.getJSONObject(catId)
-        val path = o.optString("path", "")
-        val ratio = o.optDouble("ratio", 0.75).toFloat()
-        if (path.isNotEmpty()) overrides[catId] = path to ratio
-      }
-    }
+    val root = runCatching { JSONObject(saved) }.getOrNull() ?: return baseCats
     return baseCats.map { cat ->
-      val ov = overrides[cat.id]
-      if (ov != null) cat.copy(customPhotoPath = ov.first, photoAspectRatio = ov.second) else cat
+      val o = root.optJSONObject(cat.id) ?: return@map cat
+      val point = campus.locate(o.optDouble("lat"), o.optDouble("lon"))
+      cat.copy(
+        customPhotoPath = o.optString("path"),
+        photoAspectRatio = o.optDouble("ratio", 0.75).toFloat(),
+        mapX = point?.nx ?: cat.mapX, mapY = point?.ny ?: cat.mapY,
+        area = point?.let { o.optString("place").ifBlank { it.name } } ?: cat.area,
+        photoLocated = point != null,
+      )
     }
   }
 
-  fun updateCatCustomPhoto(catId: String, localPath: String, aspectRatio: Float) {
-    val saved = prefs.getString("custom_photos_json", null)
-    val root = runCatching { if (saved != null) JSONObject(saved) else JSONObject() }.getOrDefault(JSONObject())
+  fun updateCatCustomPhoto(catId: String, photo: ImportedPhoto) {
+    val root = runCatching { JSONObject(prefs.getString("custom_photos_json", "{}")!!) }.getOrDefault(JSONObject())
     root.put(catId, JSONObject().apply {
-      put("path", localPath)
-      put("ratio", aspectRatio.toDouble())
+      put("path", photo.path)
+      put("ratio", photo.ratio.toDouble())
+      if (photo.site != null) {
+        put("lat", photo.lat)
+        put("lon", photo.lon)
+        put("source", photo.source)
+        put("place",photo.site.name)
+      }
     })
     prefs.edit().putString("custom_photos_json", root.toString()).apply()
-
-    val updatedCats = _state.value.cats.map { cat ->
-      if (cat.id == catId) cat.copy(customPhotoPath = localPath, photoAspectRatio = aspectRatio) else cat
-    }
-    _state.value = _state.value.copy(cats = updatedCats)
+    _state.value = _state.value.copy(cats = loadCatsWithCustomPhotos())
   }
 
   // ==================== 1. 实时偶遇 & 防喂撑饱腹度 ====================
@@ -107,7 +106,7 @@ class CatRepository(context: Context) {
     val now = System.currentTimeMillis()
     val defaults = mutableMapOf(
       "cdu-cat-1" to CatLiveStatus("cdu-cat-1", today, 2, 3, now - 42 * 60000L, now - 9 * 60000L, "☀️ 正在晒太阳", "图书馆南侧台阶"),
-      "cdu-cat-2" to CatLiveStatus("cdu-cat-2", today, 3, 3, now - 18 * 60000L, now - 21 * 60000L, "💤 睡大觉勿扰", "翠鸣湖·博物馆草坪"),
+      "cdu-cat-2" to CatLiveStatus("cdu-cat-2", today, 3, 3, now - 18 * 60000L, now - 21 * 60000L, "💤 睡大觉勿扰", "嘤鸣湖·博物馆草坪"),
       "cdu-cat-4" to CatLiveStatus("cdu-cat-4", today, 1, 3, now - 85 * 60000L, now - 5 * 60000L, "🐾 巡逻散步中", "大运广场石凳"),
       "cdu-cat-6" to CatLiveStatus("cdu-cat-6", today, 3, 3, now - 30 * 60000L, now - 40 * 60000L, "🥣 正在干饭", "1#食堂·新空间广场"),
     )
@@ -153,7 +152,7 @@ class CatRepository(context: Context) {
   }
 
   fun recordEncounter(catId: String, moodKey: String) {
-    val cat = baseCats.find { it.id == catId } ?: return
+    val cat = _state.value.cats.find { it.id == catId } ?: return
     val mood = ENCOUNTER_MOODS.find { it.key == moodKey } ?: ENCOUNTER_MOODS.first()
     val cur = _state.value.liveMap[catId] ?: CatLiveStatus(catId, todayStr(), 0)
     val updated = cur.copy(
@@ -168,7 +167,7 @@ class CatRepository(context: Context) {
   }
 
   fun recordFeeding(catId: String) {
-    val cat = baseCats.find { it.id == catId } ?: return
+    val cat = _state.value.cats.find { it.id == catId } ?: return
     val cur = _state.value.liveMap[catId] ?: CatLiveStatus(catId, todayStr(), 0)
     val now = System.currentTimeMillis()
     val updated = cur.copy(
@@ -356,7 +355,7 @@ class CatRepository(context: Context) {
       catId = cat.id,
       catName = cat.name,
       photoRes = cat.photoRes,
-      spot = "${cat.campus} · ${cat.area}",
+      spot = if (incrementPhoto && !cat.photoLocated) "拍摄位置未知" else "${cat.campus} · ${cat.area}",
       character = "${cat.character} · ${cat.colour}",
       meetDate = todayStr(),
       serialNo = serialNo,
@@ -470,7 +469,7 @@ class CatRepository(context: Context) {
       paint.textAlign = Paint.Align.LEFT
       paint.color = 0xFFB4A597.toInt()
       paint.textSize = 30f
-      c.drawText("成大猫谱 · 成都大学猫咪记忆馆", 128f, 1476f, paint)
+      c.drawText("成大毛茸茸 · 成都大学猫咪记忆馆", 128f, 1476f, paint)
       paint.textAlign = Paint.Align.RIGHT
       paint.color = 0xFF945D29.toInt()
       paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
@@ -481,7 +480,7 @@ class CatRepository(context: Context) {
         put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-          put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/DuxingMaopu")
+          put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/CDUFurry")
         }
       }
       val uri = appContext.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)

@@ -22,6 +22,7 @@ data class CampusCat(
   /** 成都大学实景地图归一化坐标 (0f..1f) */
   val mapX: Float,
   val mapY: Float,
+  val photoLocated: Boolean = false,
 )
 
 data class EncounterMood(

@@ -59,6 +59,7 @@ import java.io.File
 
 @Composable
 fun CatGenealogyScreen(
+  onCamera: () -> Unit,
   uiState: MaopuUiState,
   onSelectCat: (CampusCat) -> Unit,
 ) {
@@ -93,23 +94,11 @@ fun CatGenealogyScreen(
       verticalAlignment = Alignment.Bottom,
     ) {
       Column {
-        Text("成大猫谱", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
+        Text("成大毛茸茸", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
         Text("原比例高清记录 · 成都大学校园猫咪图鉴", fontSize = 11.sp, color = CreamColors.InkMuted)
       }
-      val liveCount = uiState.liveMap.values.count { it.isLive }
-      if (liveCount > 0) {
-        Surface(
-          shape = RoundedCornerShape(999.dp),
-          color = CreamColors.SageGreenBg,
-        ) {
-          Text(
-            "✨ $liveCount 只刚被偶遇",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = CreamColors.SageGreenDark,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-          )
-        }
+      androidx.compose.material3.FilledTonalButton(onClick = onCamera) {
+        Text("拍照")
       }
     }
 
@@ -133,7 +122,7 @@ fun CatGenealogyScreen(
         Spacer(Modifier.width(8.dp))
         Box(modifier = Modifier.weight(1f)) {
           if (query.isEmpty()) {
-            Text("搜猫名、图书馆/翠鸣湖、性格…", fontSize = 13.sp, color = CreamColors.InkMuted)
+            Text("搜猫名、图书馆/嘤鸣湖、性格…", fontSize = 13.sp, color = CreamColors.InkMuted)
           }
           BasicTextField(
             value = query,

@@ -60,7 +60,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.graphicsLayer
+import com.example.duxingmaopu.data.Site
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.LaunchedEffect
+import com.example.duxingmaopu.data.Campus
+import com.example.duxingmaopu.data.sites
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -71,7 +80,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.duxingmaopu.R
 import com.example.duxingmaopu.data.CampusCat
 import com.example.duxingmaopu.data.CatLiveStatus
 import com.example.duxingmaopu.data.MaopuUiState
@@ -80,29 +88,23 @@ import com.example.duxingmaopu.ui.theme.CreamColors
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private const val CDU_MAP_ASPECT = 2000f / 1508f
+@Composable
+private fun catMapPhoto(cat: CampusCat): androidx.compose.ui.graphics.painter.Painter {
+  val custom = remember(cat.customPhotoPath) {
+    cat.customPhotoPath?.let { path ->
+      val options = android.graphics.BitmapFactory.Options().apply { inSampleSize=4 }
+      android.graphics.BitmapFactory.decodeFile(path,options)?.let { BitmapPainter(it.asImageBitmap()) }
+    }
+  }
+  return custom ?: painterResource(cat.photoRes)
+}
 
-private data class CduLandmark(
-  val name: String,
-  val nx: Float,
-  val ny: Float,
-  val zoom: Float,
-)
-
-private val CDU_LANDMARKS = listOf(
-  CduLandmark("全景", 0.54f, 0.52f, 1.35f),
-  CduLandmark("图书馆", 0.630f, 0.440f, 2.8f),
-  CduLandmark("翠鸣湖·博物馆", 0.370f, 0.755f, 2.9f),
-  CduLandmark("鹿鸣湖", 0.785f, 0.240f, 2.9f),
-  CduLandmark("1#食堂·新空间", 0.470f, 0.665f, 2.8f),
-  CduLandmark("第一运动场", 0.575f, 0.765f, 2.7f),
-  CduLandmark("5#食堂·9教", 0.495f, 0.395f, 2.8f),
-  CduLandmark("鹤鸣湖", 0.175f, 0.905f, 3.0f),
-)
+private val landmarks = listOf(com.example.duxingmaopu.data.Site("全景",1200f,800f)) + sites
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CampusMapScreen(
+  campus: Campus,
   uiState: MaopuUiState,
   onSelectCatDetail: (CampusCat) -> Unit,
   onRecordEncounter: (String, String) -> Unit,
@@ -114,12 +116,10 @@ fun CampusMapScreen(
 
   var onlyLive by remember { mutableStateOf(false) }
   var selectedCat by remember { mutableStateOf<CampusCat?>(null) }
-  var activeLandmark by remember { mutableStateOf("全景") }
-
-  // 平滑动画化的缩放和平移状态（默认聚焦成都大学核心区：图书馆 + 大运广场 + 翠鸣湖）
-  val zoomAnim = remember { Animatable(1.85f) }
-  val panXAnim = remember { Animatable(-80f) }
-  val panYAnim = remember { Animatable(-20f) }
+  var activeLandmark by remember { mutableStateOf("") }
+  val zoomAnim = remember { Animatable(3.35f) }
+  val panXAnim = remember { Animatable(0f) }
+  val panYAnim = remember { Animatable(0f) }
 
   val visibleCats = remember(uiState.cats, uiState.liveMap, onlyLive) {
     if (!onlyLive) uiState.cats
@@ -150,25 +150,25 @@ fun CampusMapScreen(
   BoxWithConstraints(
     modifier = Modifier
       .fillMaxSize()
-      .background(Color(0xFFECEAE2)) // 与成大地图边缘底色自然融为一体
+      .background(Color(0xFFF6F1E5)) // 与成大地图边缘底色自然融为一体
   ) {
     val viewW = constraints.maxWidth.toFloat()
     val viewH = constraints.maxHeight.toFloat()
 
-    // 基准地图尺寸：按屏幕高度/宽度协调铺满，保持 2000:1508 原图无拉伸
-    val baseW = maxOf(viewW, viewH * CDU_MAP_ASPECT * 0.72f)
-    val baseH = baseW / CDU_MAP_ASPECT
-    val baseWDp = with(density) { baseW.toDp() }
-    val baseHDp = with(density) { baseH.toDp() }
+    val baseW = minOf(viewW, viewH * 1.5f)
+    val baseH = baseW / 1.5f
+    LaunchedEffect(baseW) {
+      panXAnim.snapTo(-.14f * baseW * zoomAnim.value)
+    }
 
     fun clampPan(px: Float, py: Float, z: Float): Pair<Float, Float> {
-      val maxX = ((baseW * z - viewW) / 2f + viewW * 0.18f).coerceAtLeast(80f)
-      val maxY = ((baseH * z - viewH) / 2f + viewH * 0.18f).coerceAtLeast(80f)
+      val maxX = ((baseW * z - viewW) / 2f).coerceAtLeast(0f)
+      val maxY = ((baseH * z - viewH) / 2f + with(density) { 164.dp.toPx() }).coerceAtLeast(0f)
       return px.coerceIn(-maxX, maxX) to py.coerceIn(-maxY, maxY)
     }
 
     fun flyTo(nx: Float, ny: Float, targetZoom: Float) {
-      val z = targetZoom.coerceIn(1.0f, 4.5f)
+      val z = targetZoom.coerceIn(1.0f, 16f)
       val rawX = -(nx - 0.5f) * baseW * z
       val rawY = -(ny - 0.5f) * baseH * z
       val (cx, cy) = clampPan(rawX, rawY, z)
@@ -180,8 +180,9 @@ fun CampusMapScreen(
     }
 
     fun zoomBy(factor: Float) {
+      activeLandmark = ""
       val oldZ = zoomAnim.value
-      val newZ = (oldZ * factor).coerceIn(1.0f, 4.5f)
+      val newZ = (oldZ * factor).coerceIn(1.0f, 16f)
       val ratio = newZ / oldZ
       val (nx, ny) = clampPan(panXAnim.value * ratio, panYAnim.value * ratio, newZ)
       scope.launch {
@@ -191,6 +192,18 @@ fun CampusMapScreen(
       }
     }
 
+    var marker by remember { mutableStateOf<Site?>(null) }
+    var searching by remember { mutableStateOf(false) }
+    fun focus(point:Site) {
+      marker=point
+      activeLandmark=""
+      flyTo(point.nx,point.ny,8f)
+    }
+    val locate = locateAction(campus) { focus(it) }
+    if(searching) PlacePicker(campus,{searching=false}) {
+      searching=false
+      focus(it)
+    }
     val zoom = zoomAnim.value
     val panX = panXAnim.value
     val panY = panYAnim.value
@@ -202,8 +215,9 @@ fun CampusMapScreen(
         .pointerInput(baseW, baseH) {
           detectTapGestures(
             onDoubleTap = { tapPos ->
+              activeLandmark = ""
               val oldZ = zoomAnim.value
-              val targetZ = if (oldZ < 2.4f) 3.0f else 1.4f
+              val targetZ = if (oldZ < 15f) (oldZ * 1.8f).coerceAtMost(16f) else 1f
               val cx = viewW / 2f
               val cy = viewH / 2f
               val ratio = targetZ / oldZ
@@ -220,8 +234,9 @@ fun CampusMapScreen(
         }
         .pointerInput(baseW, baseH) {
           detectTransformGestures { centroid, pan, gestureZoom, _ ->
+            activeLandmark = ""
             val oldZ = zoomAnim.value
-            val newZ = (oldZ * gestureZoom).coerceIn(1.0f, 4.5f)
+            val newZ = (oldZ * gestureZoom).coerceIn(1.0f, 16f)
             val ratio = newZ / oldZ
             val cx = viewW / 2f
             val cy = viewH / 2f
@@ -237,27 +252,53 @@ fun CampusMapScreen(
         },
       contentAlignment = Alignment.Center,
     ) {
-      // 成都大学高清实景底图（2000×1508，drawable-nodpi 原分辨率渲染）
-      Image(
-        painter = painterResource(id = R.drawable.cdu_campus_map),
-        contentDescription = "成都大学校园地图",
-        contentScale = ContentScale.FillBounds,
-        modifier = Modifier
-          .size(width = baseWDp, height = baseHDp)
-          .graphicsLayer {
-            scaleX = zoom
-            scaleY = zoom
-            translationX = panX
-            translationY = panY
-          },
-      )
+      CampusLayer(campus, Offset((viewW-baseW*zoom)/2+panX, (viewH-baseH*zoom)/2+panY), baseW*zoom/2400f)
+    }
+
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val metres = listOf(500,200,100,50,20,10,5).firstOrNull {
+      it * baseW * zoom / 2400f <= with(density) { 92.dp.toPx() }
+    } ?: 5
+    Column(Modifier.align(Alignment.BottomStart).navigationBarsPadding()
+      .padding(start=14.dp,bottom=84.dp).background(Color(0xEEFFFDF9),RoundedCornerShape(12.dp)).padding(8.dp)) {
+      Text("↑ 北   $metres 米",fontSize=11.sp,color=CreamColors.InkMain)
+      Spacer(Modifier.width(with(density) { (metres * baseW * zoom / 2400f).toDp() }).height(2.dp).background(CreamColors.InkMain))
+      Text("© OpenStreetMap contributors",fontSize=9.sp,color=CreamColors.InkMuted,
+        modifier=Modifier.clickable { uriHandler.openUri("https://www.openstreetmap.org/copyright") })
     }
 
     // 独立屏幕坐标层：每只猫的图钉精准钉在成大真实地标上，缩放地图时头像始终清晰、不变大糊掉！
     Box(modifier = Modifier.fillMaxSize()) {
       val centerX = viewW / 2f
       val centerY = viewH / 2f
+      val compact = zoom < 2.1f
+      val widthPx = with(density) { (if (compact) 26.dp else 56.dp).toPx() }
+      val heightPx = with(density) { (if (compact) 28.dp else 78.dp).toPx() }
+      val groups = mutableListOf<MutableList<CampusCat>>()
       visibleCats.forEach { cat ->
+        val nearby = groups.firstOrNull {
+          kotlin.math.abs(it.first().mapX-cat.mapX)*baseW*zoom < widthPx &&
+            kotlin.math.abs(it.first().mapY-cat.mapY)*baseH*zoom < heightPx
+        }
+        if (nearby == null) groups.add(mutableListOf(cat)) else nearby.add(cat)
+      }
+      var choices by remember { mutableStateOf(emptyList<CampusCat>()) }
+      if (choices.isNotEmpty()) {
+        androidx.compose.material3.AlertDialog(onDismissRequest={ choices=emptyList() },
+          title={ Text("附近的猫咪") }, confirmButton={}, text={
+            Column {
+              choices.forEach { choice ->
+                androidx.compose.material3.TextButton(onClick={
+                  selectedCat=choice
+                  choices=emptyList()
+                  flyTo(choice.mapX,choice.mapY,maxOf(6f,zoom))
+                }) { Text("${choice.name} · ${choice.area}") }
+              }
+            }
+          })
+      }
+      groups.forEach { group ->
+        val cat = group.first()
         val screenX = centerX + (cat.mapX - 0.5f) * baseW * zoom + panX
         val screenY = centerY + (cat.mapY - 0.5f) * baseH * zoom + panY
 
@@ -268,12 +309,13 @@ fun CampusMapScreen(
 
         val live = uiState.liveMap[cat.id]
         val isLive = live?.isLive == true
-        val pinWidthPx = with(density) { 104.dp.toPx() }
-        val pinAnchorYPx = with(density) { 68.dp.toPx() }
+        val pinWidth = if (compact) 28.dp else 60.dp
+        val pinWidthPx = with(density) { pinWidth.toPx() }
+        val pinAnchorYPx = with(density) { (if (compact) 26.dp else 72.dp).toPx() }
 
         Column(
           modifier = Modifier
-            .width(104.dp)
+            .width(pinWidth)
             .offset {
               IntOffset(
                 x = (screenX - pinWidthPx / 2f).roundToInt(),
@@ -282,12 +324,15 @@ fun CampusMapScreen(
             }
             .clickable {
               haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-              flyTo(cat.mapX, cat.mapY, maxOf(zoom, 2.7f))
-              selectedCat = cat
+              if (group.size > 1) choices = group
+              else {
+                flyTo(cat.mapX, cat.mapY, maxOf(zoom, 4f))
+                selectedCat = cat
+              }
             },
           horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-          // 轻巧名字气泡
+          if (!compact) {
           Surface(
             shape = RoundedCornerShape(999.dp),
             color = if (isLive) CreamColors.SageGreenBg else Color(0xF7FFFDF9),
@@ -295,7 +340,7 @@ fun CampusMapScreen(
             shadowElevation = 3.dp,
           ) {
             Text(
-              text = if (isLive) "✨ ${cat.name}" else cat.name,
+              text = if (group.size > 1) "${group.size} 只" else if (isLive) "✨ ${cat.name}" else cat.name,
               fontSize = 10.sp,
               fontWeight = FontWeight.Bold,
               color = if (isLive) CreamColors.SageGreenDark else CreamColors.PrimaryText,
@@ -305,9 +350,10 @@ fun CampusMapScreen(
 
           Spacer(Modifier.height(3.dp))
 
+          }
           // 圆形猫头像 + 脉冲光环 + 底部定位针尖
-          Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-            if (isLive) {
+          Box(modifier = Modifier.size(if (compact) 20.dp else 44.dp), contentAlignment = Alignment.Center) {
+            if (isLive && !compact) {
               Box(
                 modifier = Modifier
                   .size(40.dp)
@@ -316,8 +362,10 @@ fun CampusMapScreen(
                   .background(CreamColors.SageGreen.copy(alpha = haloAlpha))
               )
             }
-            Image(
-              painter = painterResource(id = cat.photoRes),
+            if (compact && group.size > 1) {
+              Text(group.size.toString(),modifier=Modifier.background(CreamColors.Primary,CircleShape).padding(horizontal=6.dp),color=Color.White,fontSize=11.sp)
+            } else Image(
+              painter = catMapPhoto(cat),
               contentDescription = cat.name,
               contentScale = ContentScale.Crop,
               modifier = Modifier
@@ -344,6 +392,21 @@ fun CampusMapScreen(
       }
     }
 
+    marker?.let { place ->
+      val x=viewW/2+(place.nx-.5f)*baseW*zoom+panX
+      val y=viewH/2+(place.ny-.5f)*baseH*zoom+panY
+      val px=with(density) { 12.dp.toPx() }
+      if(x in 0f..viewW && y in 0f..viewH) {
+        Box(Modifier.offset { IntOffset((x-px).roundToInt(),(y-px).roundToInt()) }
+          .size(24.dp).background(Color(0x554580DA),CircleShape).padding(5.dp)
+          .background(Color(0xFF397CD1),CircleShape).border(2.dp,Color.White,CircleShape))
+      }
+      Surface(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom=152.dp)
+        .clickable { marker=null },shape=RoundedCornerShape(20.dp),color=Color(0xFF335F80)) {
+        Text("●  ${place.name}    ×",Modifier.padding(horizontal=15.dp,vertical=9.dp),color=Color.White)
+      }
+    }
+
     // 顶部悬浮控制区：成大标题筛选 + 一键飞往真实地标胶囊
     Column(
       modifier = Modifier
@@ -366,10 +429,11 @@ fun CampusMapScreen(
           shadowElevation = 4.dp,
         ) {
           Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            modifier = Modifier.clickable { searching=true }.padding(horizontal = 12.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text("成都大学 · 喵地图", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
+            Icon(Icons.Rounded.Search,null,Modifier.size(17.dp),tint=CreamColors.PrimaryText)
+            Text(" 搜楼栋", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
           }
         }
 
@@ -391,15 +455,16 @@ fun CampusMapScreen(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp),
       ) {
-        items(CDU_LANDMARKS) { lm ->
+        items(landmarks) { lm ->
           val active = activeLandmark == lm.name
           Surface(
             modifier = Modifier
               .clip(RoundedCornerShape(999.dp))
               .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                marker=null
                 activeLandmark = lm.name
-                flyTo(lm.nx, lm.ny, lm.zoom)
+                flyTo(lm.nx, lm.ny, if (lm.name=="全景") 1f else 5f)
               },
             shape = RoundedCornerShape(999.dp),
             color = if (active) CreamColors.Primary else Color(0xF2FFFDF9),
@@ -447,7 +512,7 @@ fun CampusMapScreen(
             .size(40.dp)
             .clickable {
               haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-              zoomBy(0.72f)
+              zoomBy(1f / 1.38f)
             },
           contentAlignment = Alignment.Center,
         ) {
@@ -459,12 +524,11 @@ fun CampusMapScreen(
             .size(40.dp)
             .clickable {
               haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-              activeLandmark = "全景"
-              flyTo(0.54f, 0.52f, 1.35f)
+              locate()
             },
           contentAlignment = Alignment.Center,
         ) {
-          Icon(Icons.Rounded.MyLocation, contentDescription = "全校视角", tint = CreamColors.PrimaryText, modifier = Modifier.size(18.dp))
+          Icon(Icons.Rounded.MyLocation, contentDescription = "获取当前位置", tint = CreamColors.PrimaryText, modifier = Modifier.size(18.dp))
         }
       }
     }
@@ -487,7 +551,7 @@ fun CampusMapScreen(
         ) {
           Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
-              painter = painterResource(id = current.photoRes),
+              painter = catMapPhoto(current),
               contentDescription = current.name,
               contentScale = ContentScale.Crop,
               modifier = Modifier
@@ -499,7 +563,7 @@ fun CampusMapScreen(
             Column(modifier = Modifier.weight(1f)) {
               Text(current.name, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = CreamColors.InkMain)
               Spacer(Modifier.height(2.dp))
-              Text("${current.campus} · ${current.area}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = CreamColors.PrimaryText)
+              Text("${if (current.photoLocated) "照片位置" else "常驻区域"} · ${current.area}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = CreamColors.PrimaryText)
               Text(current.habit, fontSize = 12.sp, color = CreamColors.InkMuted)
             }
           }

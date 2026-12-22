@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Pets
@@ -54,13 +54,13 @@ import com.example.duxingmaopu.ui.screens.CampusMapScreen
 import com.example.duxingmaopu.ui.screens.CatDetailScreen
 import com.example.duxingmaopu.ui.screens.CatGenealogyScreen
 import com.example.duxingmaopu.ui.screens.ProfileScreen
-import com.example.duxingmaopu.ui.screens.RecognizeScreen
+import com.example.duxingmaopu.ui.screens.rememberPhotoActions
 import com.example.duxingmaopu.ui.theme.CreamColors
 
 private enum class BottomTab(val label: String, val icon: ImageVector) {
   GENEALOGY("猫谱", Icons.Rounded.Pets),
   MAP("喵地图", Icons.Rounded.Map),
-  RECOGNIZE("识猫", Icons.Rounded.CameraAlt),
+  ALBUM("相册", Icons.Rounded.PhotoLibrary),
   PROFILE("我的", Icons.Rounded.Person),
 }
 
@@ -71,14 +71,20 @@ fun MainNavigation() {
   val uiState by repository.state.collectAsState()
 
   var currentTab by remember { mutableStateOf(BottomTab.GENEALOGY) }
-  var detailCatId by remember { mutableStateOf<String?>(null) }
+  var detailCatId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
 
   var activeTicket by remember { mutableStateOf<FirstMeetTicket?>(null) }
   var isNewTicket by remember { mutableStateOf(false) }
 
-  BackHandler(enabled = detailCatId != null) {
-    detailCatId = null
+  val actions = rememberPhotoActions(repository.campus, uiState.cats) { id, photo ->
+    repository.updateCatCustomPhoto(id, photo)
+    val (fresh, ticket) = repository.unlockFirstMeetTicket(id, incrementPhoto = true)
+    isNewTicket = fresh
+    activeTicket = ticket
+    Toast.makeText(context, photo.site?.let { "已标记 · ${it.name}" } ?: "已保存照片，未标记地点", Toast.LENGTH_SHORT).show()
   }
+
+  BackHandler(enabled = detailCatId != null) { detailCatId = null }
 
   Box(modifier = Modifier.fillMaxSize().background(CreamColors.Background)) {
     val activeDetailCat = uiState.cats.find { it.id == detailCatId }
@@ -115,14 +121,7 @@ fun MainNavigation() {
             Toast.LENGTH_SHORT,
           ).show()
         },
-        onPhotoUploaded = { uriString, ratio ->
-          repository.updateCatCustomPhoto(activeDetailCat.id, uriString, ratio)
-          val (isNew, ticket) = repository.unlockFirstMeetTicket(activeDetailCat.id, incrementPhoto = true)
-          if (ticket != null) {
-            isNewTicket = isNew
-            activeTicket = ticket
-          }
-        },
+        onPick = { actions.album(activeDetailCat.id) },
         onOpenTicket = {
           val (isNew, ticket) = repository.unlockFirstMeetTicket(activeDetailCat.id, incrementPhoto = false)
           if (ticket != null) {
@@ -139,10 +138,12 @@ fun MainNavigation() {
       ) { tab ->
         when (tab) {
           BottomTab.GENEALOGY -> CatGenealogyScreen(
+            onCamera = actions.camera,
             uiState = uiState,
             onSelectCat = { detailCatId = it.id },
           )
           BottomTab.MAP -> CampusMapScreen(
+            campus = repository.campus,
             uiState = uiState,
             onSelectCatDetail = { detailCatId = it.id },
             onRecordEncounter = { catId, moodKey ->
@@ -154,17 +155,7 @@ fun MainNavigation() {
               Toast.makeText(context, "已更新今日饱腹度 🥣", Toast.LENGTH_SHORT).show()
             },
           )
-          BottomTab.RECOGNIZE -> RecognizeScreen(
-            uiState = uiState,
-            onSelectCat = { detailCatId = it.id },
-            onUnlockTicket = { catId ->
-              val (isNew, ticket) = repository.unlockFirstMeetTicket(catId, incrementPhoto = true)
-              if (ticket != null) {
-                isNewTicket = isNew
-                activeTicket = ticket
-              }
-            },
-          )
+          BottomTab.ALBUM -> Unit
           BottomTab.PROFILE -> ProfileScreen(
             uiState = uiState,
             onOpenTicket = { ticket ->
@@ -178,7 +169,7 @@ fun MainNavigation() {
       // 精调比例的悬浮奶油底栏：56dp 纤薄高度 + 四栏对称节奏 + 紧贴手势条安全区
       CreamFloatingTabBar(
         currentTab = currentTab,
-        onSelectTab = { currentTab = it },
+        onSelectTab = { if (it == BottomTab.ALBUM) actions.album(null) else currentTab = it },
         modifier = Modifier
           .align(Alignment.BottomCenter)
           .navigationBarsPadding()
@@ -196,7 +187,7 @@ fun MainNavigation() {
           val ok = repository.saveTicketToGallery(ticketToShow)
           Toast.makeText(
             context,
-            if (ok) "高清票根已保存到相册 (Pictures/DuxingMaopu) 🎫" else "保存失败，请检查存储权限",
+            if (ok) "高清票根已保存到相册 (Pictures/CDUFurry) 🎫" else "保存失败，请检查存储权限",
             Toast.LENGTH_LONG,
           ).show()
         },
