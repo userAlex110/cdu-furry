@@ -1,8 +1,8 @@
-/* 卡片操作按钮配色：仅本页使用（鼠尾草绿 / 杏橙 / 柔和黄） */
+/* 卡片操作按钮配色：奶油治愈莫兰迪色系（鼠尾草绿 / 柔杏橙 / 焦糖暖橘） */
 page {
-  --genealogy-btn-upload: #6FB58A;
+  --genealogy-btn-upload: #68A985;
   --genealogy-btn-comment: #E89B6C;
-  --genealogy-btn-detail: #F0C04A;
+  --genealogy-btn-detail: #E8A868;
 }
 
 /* miniprogram/pages/genealogy/genealogy.wxss */
@@ -32,58 +32,63 @@ scroll-view {
 }
 
 .card {
-  margin-bottom: 50rpx;
-  font-size: 24rpx;
-  line-height: 24rpx;
-  width: 625rpx;
-  border-radius: 15rpx;
-
+  margin-bottom: 36rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  width: 678rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
   box-sizing: border-box;
   background-color: var(--color-surface);
-
-  box-shadow: 13rpx 13rpx 30rpx var(--color-gray);
+  border: 1rpx solid rgba(186, 152, 118, 0.14);
+  box-shadow: 0 12rpx 34rpx rgba(92, 68, 42, 0.06);
   position: relative;
-  /* TODO：重写为flex布局 */
-
-  /* 平滑过渡：宽度、阴影、上浮、圆角在展开/收起时动画 */
-  transition: width 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, margin 0.3s ease;
+  transition: width 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
   z-index: 1;
 }
 
 .card.wide {
-  width: 700rpx;
-  /* 高级感：更强的投影 + 主题色高光 + 轻微上浮 */
-  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.22), 0 4rpx 12rpx rgba(255, 209, 1, 0.25);
-  transform: translateY(-6rpx);
+  width: 702rpx;
+  box-shadow: 0 20rpx 48rpx rgba(92, 68, 42, 0.12), 0 4rpx 14rpx rgba(232, 168, 104, 0.16);
+  transform: translateY(-4rpx);
   z-index: 100;
 }
 
 .card view.image {
-  height:590rpx;
-  border-radius: 15rpx 15rpx 0 0;
+  height: 520rpx;
+  border-radius: 32rpx 32rpx 0 0;
   position: relative;
   overflow: hidden;
-  background-color: var(--color-gray-light);
+  background-color: var(--color-gray-normal);
   background-image: var(--img-default);
   background-position: center center;
   background-repeat: no-repeat;
-  background-size: 50% 50%;
+  background-size: 40% 40%;
 }
 
 .card.wide view.image {
-  height:500rpx;
+  height: 460rpx;
 }
 
 .card view.image .image-title{
-  width: 100%;
-  height: 40rpx;
-  line-height: 40rpx;
-  background-color: var(--color-black-light);
-  opacity: .4;
+  width: auto;
+  max-width: 80%;
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  background-color: rgba(61, 49, 42, 0.42);
+  backdrop-filter: blur(8rpx);
+  opacity: 1;
   text-align: center;
-  color: var(--color-text-inverse);
+  font-size: 20rpx;
+  color: #FFFDF9;
   position: absolute;
-  bottom: 0;
+  bottom: 20rpx;
+  right: 20rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .card view.image image {
@@ -117,24 +122,24 @@ scroll-view {
 }
 
 .card .info {
-  padding: 35rpx 35rpx 20rpx 35rpx;
+  padding: 28rpx 32rpx 26rpx;
 }
 
 .card .hoverInfo{
-  background-color: var(--color-gray-light);
-  border-radius: 15rpx;
+  background-color: var(--color-white-dark);
+  border-radius: 0 0 32rpx 32rpx;
 }
 
 .card .info .name {
-  height: 30rpx;
-  font-size: 33rpx;
-  line-height: 30rpx;
-
+  height: 40rpx;
+  font-size: 36rpx;
+  line-height: 40rpx;
+  color: var(--color-text-main);
   font-weight: 600;
-  letter-spacing: 2rpx;
+  letter-spacing: 1rpx;
 
   /* 猫咪名字过长时，省略号处理 */
-  max-width: 250rpx;
+  max-width: 280rpx;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -308,9 +313,9 @@ scroll-view {
   text-align: center;
   font-size: 26rpx;
   font-weight: 600;
-  letter-spacing: 2rpx;
+  letter-spacing: 1rpx;
   padding: 20rpx 0;
-  border-radius: 14rpx;
+  border-radius: 999rpx;
   color: var(--color-text-inverse);
 }
 
@@ -384,65 +389,76 @@ scroll-view {
   display: none;
 }
 
-/* 顶部的搜索框还有筛选 */
+/* 顶部的奶油圆润胶囊搜索栏 */
 #search {
   width: 750rpx;
-  background-color: var(--color-gray-light);
+  padding: 12rpx 32rpx 16rpx;
+  background-color: var(--color-bg-page);
   box-sizing: border-box;
-
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
+  gap: 18rpx;
   flex-wrap: nowrap;
-
 }
 
 #search.shadow {
-  box-shadow: 0 0 10rpx var(--color-gray);
+  box-shadow: 0 6rpx 18rpx rgba(92, 68, 42, 0.05);
 }
 
 #search .input-block {
-  width: 75%;
+  flex: 1;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
   background-color: var(--color-surface);
+  border: 1rpx solid rgba(186, 152, 118, 0.16);
+  box-shadow: var(--shadow-hairline);
+  box-sizing: border-box;
 }
 
 #search .input-icon {
-  font-size: 100%;
-  margin: 0 10rpx;
+  font-size: 30rpx;
+  margin-right: 12rpx;
+  color: var(--color-gray-max);
 }
 
 #search input.name {
-  width: 90%;
-  height: 2.2rem;
-  line-height: 2.2rem;
-  background-color: var(--color-surface);
-  border-top-right-radius: 10rpx;
-  border-bottom-right-radius: 10rpx;
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background-color: transparent;
   display: inline-block;
   box-sizing: border-box;
   margin: 0;
-
-  font-size: 80%;
+  color: var(--color-text-main);
+  font-size: 26rpx;
 }
 
 .filter-btn {
-  width: 7%;
-  height: 55%;
+  height: 76rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background-color: var(--color-surface);
+  border: 1rpx solid rgba(186, 152, 118, 0.16);
+  box-shadow: var(--shadow-hairline);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
-  font-size: 20rpx;
-  text-align: center;
-  color: var(--color-black-min);
+  gap: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--color-text-main);
+  flex-shrink: 0;
 }
 
 .filter-btn .iconfont {
-  font-size: 36rpx;
-  line-height: 36rpx;
+  font-size: 30rpx;
+  line-height: 30rpx;
   margin: 0;
 }
 

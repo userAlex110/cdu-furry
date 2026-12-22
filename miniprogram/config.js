@@ -5,6 +5,8 @@
 
 
 module.exports = {
+  // 第一版极简模式开关：true 为奶油治愈极简版（保留猫谱/地图/识猫/我的 + 三大核心体验）；改为 false 可一键恢复原版全部功能入口
+  minimal_mode: true,
   // 版本号
   app_version: "v1.20.4",
   // 小程序appid

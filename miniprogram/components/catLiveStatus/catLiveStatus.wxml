@@ -1,0 +1,51 @@
+<view class="live-card {{compact ? 'compact' : ''}}">
+  <!-- 顶部：30 分钟实时偶遇雷达 -->
+  <view class="live-row">
+    <view class="live-badge {{status.isLive ? 'is-live' : ''}}">
+      <view class="live-dot {{status.isLive ? 'pulse' : ''}}"></view>
+      <text wx:if="{{status.isLive}}">{{status.encounterAgo}}被偶遇 · {{status.moodText}}</text>
+      <text wx:elif="{{status.encounterAgo}}">上次偶遇 {{status.encounterAgo}} · {{status.moodText}}</text>
+      <text wx:else>今天还没人偶遇它，去当第一个发现者吧</text>
+    </view>
+  </view>
+
+  <!-- 中部：防喂撑饱腹度能量条 -->
+  <view class="feed-block">
+    <view class="feed-header">
+      <text class="feed-title">今日饱腹度</text>
+      <text class="feed-count {{status.isFull ? 'full' : ''}}">
+        {{status.feedCount || 0}} / {{status.feedTarget || 3}} 顿
+      </text>
+    </view>
+    <view class="feed-bar-track">
+      <view
+        class="feed-bar-fill {{status.isFull ? 'full' : ''}}"
+        style="width: {{status.feedPercent || 0}}%;"
+      ></view>
+    </view>
+    <view class="feed-hint {{status.isFull ? 'full' : ''}}">{{status.feedHint}}</view>
+  </view>
+
+  <!-- 底部：双轻交互按钮 -->
+  <view class="live-actions">
+    <view class="action-pill encounter {{showMoodPicker ? 'active' : ''}}" bindtap="toggleMoodPicker">
+      <text>📍 刚偶遇</text>
+    </view>
+    <view class="action-pill feed {{status.isFull ? 'full' : ''}}" bindtap="onFeedTap">
+      <text>{{status.isFull ? '🍚 已吃饱' : '🥣 我喂过啦'}}</text>
+    </view>
+  </view>
+
+  <!-- 轻展开：选择猫咪当前小状态 -->
+  <view class="mood-picker" wx:if="{{showMoodPicker}}">
+    <view
+      class="mood-chip"
+      wx:for="{{moods}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onPickMood"
+    >
+      <text>{{item.emoji}} {{item.label}}</text>
+    </view>
+  </view>
+</view>

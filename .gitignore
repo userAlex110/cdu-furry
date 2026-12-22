@@ -32,3 +32,12 @@ wb_code/
 
 # 一次性导入函数的内嵌图片数据（由 wb_code/buildBadgeImport.cjs 生成）
 functionsEMAS/temp/importBadges/data.js
+
+# Android App (android-app/)
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/.idea/
+android-app/captures/
+*.iml

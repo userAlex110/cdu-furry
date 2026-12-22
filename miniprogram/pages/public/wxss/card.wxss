@@ -1,4 +1,4 @@
-/* 表单、审核和反馈共用的卡片容器。 */
+/* 表单、审核和反馈共用的奶油极简卡片容器。 */
 .form-section,
 .review-card,
 .feedback-card,
@@ -8,6 +8,8 @@
   padding: var(--space-lg);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
+  border: 1rpx solid rgba(186, 152, 118, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 /* 内容页：标题、正文和分组记录。 */

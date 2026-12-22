@@ -117,3 +117,11 @@ module.exports = {
 
 <!-- 个人信息修改组件 -->
 <modifyUserInfo show="{{showEdit}}" bind:close="closeEdit"></modifyUserInfo>
+
+<!-- 首次上传该猫照片解锁初见纪念票根 -->
+<first-meet-ticket
+  show="{{showFirstMeetTicket}}"
+  ticket="{{firstMeetTicket}}"
+  is-new="{{true}}"
+  bind:close="closeFirstMeetTicket"
+/>

@@ -1,0 +1,63 @@
+<view class="heatmap-card">
+  <view class="hm-header">
+    <view class="hm-title-wrap">
+      <text class="hm-title">撸猫安全热力图</text>
+      <text class="hm-sub">{{summaryText}}</text>
+    </view>
+    <view class="hm-legend">
+      <view class="legend-item"><view class="dot safe"></view><text>爽区</text></view>
+      <view class="legend-item"><view class="dot danger"></view><text>雷区</text></view>
+    </view>
+  </view>
+
+  <!-- 奶油手绘猫咪 + 5 个可点击热区 -->
+  <view class="cat-stage">
+    <image class="cat-illustration" src="{{catSvgUrl}}" mode="aspectFit" />
+    <view
+      wx:for="{{zones}}"
+      wx:key="key"
+      class="zone-pin level-{{item.level}} {{selectedKey === item.key ? 'selected' : ''}}"
+      style="left: {{item.x}}%; top: {{item.y}}%;"
+      data-key="{{item.key}}"
+      bindtap="onSelectZone"
+    >
+      <view class="pin-dot"></view>
+      <text class="pin-label">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 选中部位详情与投票区 -->
+  <view class="zone-panel" wx:if="{{selectedZone}}">
+    <view class="zone-panel-top">
+      <view class="zone-name-row">
+        <text class="zone-name">{{selectedZone.name}}</text>
+        <view class="zone-tag level-{{selectedZone.level}}">{{selectedZone.levelLabel}}</view>
+      </view>
+      <text class="zone-votes">共 {{selectedZone.total}} 人反馈</text>
+    </view>
+    <view class="zone-tip">{{selectedZone.tip}}</view>
+
+    <view class="vote-row">
+      <view
+        class="vote-btn safe {{selectedZone.myVote === 'safe' ? 'active' : ''}}"
+        data-type="safe"
+        bindtap="onVote"
+      >
+        <text>😊 很享受 ({{selectedZone.safe}})</text>
+      </view>
+      <view
+        class="vote-btn danger {{selectedZone.myVote === 'danger' ? 'active' : ''}}"
+        data-type="danger"
+        bindtap="onVote"
+      >
+        <text>😾 会挨抓 ({{selectedZone.danger}})</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兼容保留原版文字提示（如有） -->
+  <view class="legacy-note" wx:if="{{tutorialText && tutorialText !== '暂时还没有'}}">
+    <text class="legacy-label">补充指南：</text>
+    <text>{{tutorialText}}</text>
+  </view>
+</view>

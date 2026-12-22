@@ -1,0 +1,240 @@
+.ticket-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(46, 36, 30, 0.56);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.hidden-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+}
+
+.ticket-dialog {
+  width: 610rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: ticketPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ticketPop {
+  from {
+    opacity: 0;
+    transform: translateY(28rpx) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ticket-new-pill {
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 244, 230, 0.96);
+  color: #7C4D25;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(46, 36, 30, 0.16);
+}
+
+.ticket-stub {
+  width: 100%;
+  border-radius: 36rpx;
+  background: #FFFDF9;
+  border: 1rpx solid rgba(214, 191, 165, 0.55);
+  box-shadow: 0 24rpx 60rpx rgba(46, 36, 30, 0.24);
+  overflow: hidden;
+}
+
+.stub-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22rpx 34rpx;
+  background: linear-gradient(90deg, #FFF4E5 0%, #FBE9D2 100%);
+}
+
+.stub-en {
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  color: #945D29;
+}
+
+.stub-serial {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #7C4D25;
+  font-family: monospace;
+}
+
+.stub-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36rpx 34rpx 28rpx;
+}
+
+.stub-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 90rpx;
+  border: 8rpx solid #FFF4E6;
+  box-shadow: 0 12rpx 28rpx rgba(92, 68, 42, 0.14);
+  margin-bottom: 22rpx;
+  background: #F4ECE1;
+}
+
+.stub-cat-name {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #3D312A;
+  letter-spacing: 2rpx;
+  margin-bottom: 10rpx;
+}
+
+.stub-rank {
+  font-size: 26rpx;
+  color: #7C4D25;
+  margin-bottom: 8rpx;
+}
+
+.rank-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #D6853C;
+  margin: 0 4rpx;
+}
+
+.stub-char {
+  font-size: 23rpx;
+  color: #9D8D80;
+  text-align: center;
+}
+
+.stub-divider {
+  position: relative;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+}
+
+.dash-line {
+  width: 100%;
+  margin: 0 28rpx;
+  border-top: 2rpx dashed #E6D6C3;
+}
+
+.notch {
+  position: absolute;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: rgba(46, 36, 30, 0.56);
+}
+
+.notch.left {
+  left: -16rpx;
+}
+
+.notch.right {
+  right: -16rpx;
+}
+
+.stub-meta {
+  display: flex;
+  padding: 12rpx 36rpx 20rpx;
+  gap: 24rpx;
+}
+
+.meta-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.meta-label {
+  font-size: 20rpx;
+  color: #A89A8E;
+}
+
+.meta-val {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #3D312A;
+}
+
+.stub-quote {
+  margin: 0 36rpx 24rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 18rpx;
+  background: #FAF6F0;
+  font-size: 23rpx;
+  color: #7A6A5F;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.stub-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 36rpx 28rpx;
+}
+
+.stub-brand {
+  font-size: 20rpx;
+  color: #B4A597;
+}
+
+.paw-stamp {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(232, 168, 104, 0.55);
+  color: #945D29;
+  font-size: 20rpx;
+  font-weight: 600;
+  transform: rotate(-4deg);
+}
+
+.ticket-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.ticket-btn {
+  width: 100%;
+  height: 86rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.ticket-btn.primary {
+  background: linear-gradient(135deg, #F0B473 0%, #E39850 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 28rpx rgba(227, 152, 80, 0.34);
+}
+
+.ticket-btn.ghost {
+  background: rgba(255, 253, 249, 0.92);
+  color: #5D4334;
+}

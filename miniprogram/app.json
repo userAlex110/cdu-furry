@@ -210,9 +210,9 @@
     ]
   },
   "window": {
-    "backgroundColor": "#f7f7f7",
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#ffd101",
+    "backgroundColor": "#FAF6F0",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FAF6F0",
     "navigationBarTitleText": "笃行猫谱",
     "navigationBarTextStyle": "black"
   },

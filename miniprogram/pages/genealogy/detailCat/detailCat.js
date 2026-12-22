@@ -30,6 +30,7 @@ import { signCosUrl } from "../../../utils/common";
 import api from "../../../utils/cloudApi";
 import { isDemoMode, getDemoCat } from "../../../utils/demo";
 import { trackViewCat, refreshAchievements } from "../../../utils/achievement";
+import { getFirstMeetTicket, unlockFirstMeetTicket } from "../../../utils/v1Experience";
 
 const app = getApp();
 
@@ -89,6 +90,13 @@ Page({
     // 是否展开评分详情
     showDetailRating: false,
 
+    // 第一版极简模式与初见纪念票根
+    minimalMode: !!config.minimal_mode,
+    hasTicket: false,
+    showFirstMeetTicket: false,
+    firstMeetTicket: null,
+    isNewTicket: false,
+
     // 医疗记录相关
     showMedicalHistory: false,
     medicalTimeline: [],
@@ -122,6 +130,10 @@ Page({
    */
   onLoad: async function (options) {
     this.jsData.cat_id = options.cat_id;
+    const existingTicket = getFirstMeetTicket(this.jsData.cat_id);
+    if (existingTicket) {
+      this.setData({ hasTicket: true, firstMeetTicket: existingTicket });
+    }
 
     // 首屏加速：同步读取列表页塞进 globalData 的猫数据，立即渲染基础信息，
     // 之后 loadCat 从数据库拉全量数据覆盖刷新
@@ -1051,5 +1063,23 @@ Page({
     wx.navigateTo({
       url: '/pages/adoption/applyAdoption/applyAdoption?cat_id=' + this.jsData.cat_id,
     });
+  },
+
+  // 核心体验 3：打开或解锁初见纪念票根
+  openFirstMeetTicket() {
+    this.setData({ showFunc: false });
+    const cat = this.data.cat || {};
+    if (!cat._id) return;
+    const { isNew, ticket } = unlockFirstMeetTicket(cat);
+    this.setData({
+      hasTicket: true,
+      firstMeetTicket: ticket,
+      isNewTicket: isNew,
+      showFirstMeetTicket: true,
+    });
+  },
+
+  closeFirstMeetTicket() {
+    this.setData({ showFirstMeetTicket: false, isNewTicket: false });
   },
 })

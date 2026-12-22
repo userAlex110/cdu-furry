@@ -4,6 +4,7 @@ import { isDemoMode, getDemoMapData } from "../../utils/demo";
 import { checkCanUseMap } from "../../utils/user";
 import { getAvatar } from "../../utils/cat";
 import { signCosUrl } from "../../utils/common";
+import { getCatLiveStatus } from "../../utils/v1Experience";
 
 const app = getApp();
 
@@ -349,25 +350,40 @@ Page({
       const iconPath = cachedCircle || cachedDefault || DEFAULT_MARKER_ICON;
       const lat = cat.latitude != null ? cat.latitude : undefined;
       const lng = cat.longitude != null ? cat.longitude : undefined;
+      const live = getCatLiveStatus(catId);
+      const callout = live && live.isLive ? {
+        content: `✨ ${cat.name || '猫咪'} · ${live.encounterAgo}`,
+        color: '#3E7B5A',
+        fontSize: 11,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#68A985',
+        bgColor: '#EDF7F1',
+        padding: 6,
+        display: 'ALWAYS',
+        textAlign: 'center'
+      } : {
+        content: cat.name || '猫咪',
+        color: '#7C4D25',
+        fontSize: 11,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#EADCCB',
+        bgColor: '#FFFDF9',
+        padding: 5,
+        display: 'ALWAYS',
+        textAlign: 'center'
+      };
       return {
         id: index,
         catId: catId,
         latitude: lat,
         longitude: lng,
         title: cat.name || '未知猫咪',
-        width: 40,
-        height: 40,
+        width: 42,
+        height: 42,
         iconPath,
-        callout: {
-          content: cat.name || '猫咪',
-          color: '#92400E',
-          fontSize: 11,
-          borderRadius: 6,
-          bgColor: '#ffd101',
-          padding: 4,
-          display: 'ALWAYS',
-          textAlign: 'center'
-        }
+        callout
       };
     });
 
@@ -389,11 +405,13 @@ Page({
           iconPath: '/pages/public/images/map/haunt_pin.png',
           callout: {
             content: `${cat.name || '猫咪'} · ${h.name || '常出没'}`,
-            color: '#92400E',
+            color: '#7C4D25',
             fontSize: 11,
-            borderRadius: 6,
-            bgColor: '#ffd101',
-            padding: 4,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: '#EADCCB',
+            bgColor: '#FFF4E6',
+            padding: 5,
             display: 'ALWAYS',
             textAlign: 'center'
           },
@@ -617,6 +635,32 @@ Page({
   closeDetail() {
     // 关闭详情卡时重置照片动画状态
     this.setData({ showDetail: false, photoPanDistance: 0 });
+  },
+
+  // 地图内偶遇/投喂打卡后，立刻刷新对应猫咪气泡为 30 分钟实时光圈样式
+  onLiveStatusChange(e) {
+    const { catId, status } = (e && e.detail) || {};
+    if (!catId || !status) return;
+    const updateList = (arr) => (arr || []).map(m => {
+      if (m.catId !== catId || m._isHaunt) return m;
+      return {
+        ...m,
+        callout: {
+          content: `✨ ${m.title || '猫咪'} · ${status.encounterAgo || '刚刚'}`,
+          color: '#3E7B5A',
+          fontSize: 11,
+          borderRadius: 12,
+          borderWidth: 1,
+          borderColor: '#68A985',
+          bgColor: '#EDF7F1',
+          padding: 6,
+          display: 'ALWAYS',
+          textAlign: 'center'
+        }
+      };
+    });
+    this.jsData.markers = updateList(this.jsData.markers);
+    this.setData({ markers: updateList(this.data.markers) });
   },
 
   onRegionChange(e) {

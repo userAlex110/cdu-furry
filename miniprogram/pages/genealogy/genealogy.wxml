@@ -9,7 +9,7 @@
     <input class='name' placeholder='{{text_cfg.genealogy.search_tip}}' placeholder-class='searchPlaceholderStyle' value='{{filters_input}}' maxlength='20' confirm-type='search' bindinput='fSearchInput' bindconfirm='fSearch'></input>
   </view>
 
-  <view class='filter-btn' bind:tap='clickRecognize' wx:if="{{showRecognize}}">
+  <view class='filter-btn' bind:tap='clickRecognize' wx:if="{{showRecognize && !minimalMode}}">
     <view class='iconfont icon-camera gray'></view>
     <view>识别</view>
   </view>
@@ -82,7 +82,7 @@
       </view>
       <view class='info' hover-class="hoverInfo">
         <view class='line cat-heading'>
-          <view class="cat-heading-counts">
+          <view class="cat-heading-counts" wx:if="{{!minimalMode}}">
           <view class='popularity'>
             <view class='iconfont icon-fire primary'></view>
             <text> {{item.popularity + (item.photo_count_total? item.photo_count_total * photoPopWeight: 0) }}</text>
@@ -108,7 +108,7 @@
           </view>
         </view>
 
-        <view class='line' wx:if="{{item.rating}}">
+        <view class='line' wx:if="{{!minimalMode && item.rating}}">
           <view class="stars">
             <view class="one-star {{item.rating.avgScore >= j+1 ? '' : 'gray'}}"  wx:for="*****" wx:key="*this" wx:for-item="y" wx:for-index="j">
               <image src="/pages/public/images/button/rating_star.svg" mode="aspectFill"/>
@@ -130,15 +130,15 @@
         </view>
         <view class='line'>
           <view class='iconfont icon-map-pin gray'></view>
-          <text>{{(item.campus + item.area) || '-'}}</text>
-          <view class='index'><text decode='true'>&lt; {{index+1}}/{{catsMax}} &gt;</text></view>
+          <text>{{(item.campus + (item.area ? ' · ' + item.area : '')) || '-'}}</text>
+          <view class='index' wx:if="{{!minimalMode}}"><text decode='true'>&lt; {{index+1}}/{{catsMax}} &gt;</text></view>
         </view>
 
-        <!-- 展开时底部动作按钮：上传喵照（可选）/ 便利贴墙（可选）/ 详情相册（始终显示） -->
+        <!-- 展开时底部动作按钮：极简模式只保留「上传喵照」与「查看详情」 -->
         <view wx:if="{{expandedCatIndex === index}}" class="card-action-row">
           <view wx:if="{{canUpload}}" class="card-action-btn btn-upload" catchtap='clickUploadBtn' data-cat_id='{{item._id}}'>上传喵照</view>
-          <view wx:if="{{canComment}}" class="card-action-btn btn-comment" catchtap='clickCommentBtn' data-cat_id='{{item._id}}'>便利贴墙</view>
-          <view class="card-action-btn btn-detail" catchtap='clickDetailBtn' data-cat_id='{{item._id}}'>详情相册</view>
+          <view wx:if="{{canComment && !minimalMode}}" class="card-action-btn btn-comment" catchtap='clickCommentBtn' data-cat_id='{{item._id}}'>便利贴墙</view>
+          <view class="card-action-btn btn-detail" catchtap='clickDetailBtn' data-cat_id='{{item._id}}'>进入档案</view>
         </view>
       </view>
     </view>
@@ -158,8 +158,8 @@
   <view style="height: {{tabBarHeight}}px;"></view>
 </scroll-view>
 
-<!-- 漂浮的领养logo -->
-<view wx:if="{{adopt_count}}" id="find-adopt" bindtap="clickAdoptBtn">
+<!-- 漂浮的领养logo（极简模式隐藏） -->
+<view wx:if="{{adopt_count && !minimalMode}}" id="find-adopt" bindtap="clickAdoptBtn">
   <image class="logo shake" src="/pages/public/images/button/find_adopt.png"></image>
   <view class="count">{{adopt_count}}{{text_cfg.genealogy.adopt_btn}}</view>
 </view>

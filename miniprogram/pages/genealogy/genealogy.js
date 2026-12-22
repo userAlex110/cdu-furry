@@ -34,7 +34,7 @@ Page({
     filters_input: '',
     filters_show_shadow: false,
     filters_empty: true,
-    heights: { filters: 40 },
+    heights: { filters: 54 },
     catsMax: 0,
     loading: false,
     loadnomore: false,
@@ -55,7 +55,8 @@ Page({
     isManager: false,
     // 功能开关：是否可上传照片 / 是否可使用便利贴墙（由 pageSettings 决定）
     canUpload: true,
-    canComment: true
+    canComment: true,
+    minimalMode: !!config.minimal_mode
   },
 
   jsData: {
@@ -147,9 +148,11 @@ Page({
       photoPopWeight: settings['photoPopWeight'] || 10
     });
 
-    // 载入公告信息
-    this.newsModal = this.selectComponent("#newsModal");
-    await this.loadNews();
+    // 载入公告信息（极简模式下静默不弹窗，保持首屏干净）
+    if (!config.minimal_mode) {
+      this.newsModal = this.selectComponent("#newsModal");
+      await this.loadNews();
+    }
 
     // 设置广告ID
     const ads = await getGlobalSettings('ads') || {};
@@ -668,7 +671,7 @@ Page({
     wx.getSystemInfo({
       success: res => {
         this.setData({
-          "heights.filters": res.screenHeight * 0.065,
+          "heights.filters": Math.max(54, res.screenHeight * 0.068),
           "heights.screenHeight": res.screenHeight,
           "heights.windowHeight": res.windowHeight,
           "heights.statusBarHeight": res.statusBarHeight,

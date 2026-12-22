@@ -1,0 +1,54 @@
+<view class="ticket-mask" wx:if="{{show && ticket}}" bindtap="onClose" catchtouchmove="noop">
+  <view class="ticket-dialog" catchtap="noop">
+    <!-- 隐藏 2D 画布用于保存高清纪念票根 -->
+    <canvas type="2d" id="ticketCanvas" class="hidden-canvas" style="width:340px;height:520px;"></canvas>
+
+    <view class="ticket-new-pill" wx:if="{{isNew}}">✨ 解锁一张新的初见纪念票根</view>
+
+    <view class="ticket-stub">
+      <view class="stub-top-bar">
+        <text class="stub-en">FIRST MEET TICKET</text>
+        <text class="stub-serial">{{ticket.serialText}}</text>
+      </view>
+
+      <view class="stub-hero">
+        <image class="stub-avatar" src="{{ticket.avatar}}" mode="aspectFill" />
+        <view class="stub-cat-name">{{ticket.catName}}</view>
+        <view class="stub-rank">你是全校第 <text class="rank-num">{{ticket.serialNo}}</text> 位记录它的猫友</view>
+        <view class="stub-char">{{ticket.character}}</view>
+      </view>
+
+      <!-- 真实感半圆锯齿撕票线 -->
+      <view class="stub-divider">
+        <view class="notch left"></view>
+        <view class="dash-line"></view>
+        <view class="notch right"></view>
+      </view>
+
+      <view class="stub-meta">
+        <view class="meta-col">
+          <text class="meta-label">相遇日期</text>
+          <text class="meta-val">{{ticket.meetDate}}</text>
+        </view>
+        <view class="meta-col">
+          <text class="meta-label">相遇地点</text>
+          <text class="meta-val">{{ticket.spot}}</text>
+        </view>
+      </view>
+
+      <view class="stub-quote">“{{ticket.quote}}”</view>
+
+      <view class="stub-footer">
+        <text class="stub-brand">{{appName}} · 校园猫咪记忆馆</text>
+        <view class="paw-stamp">🐾 初见认证</view>
+      </view>
+    </view>
+
+    <view class="ticket-actions">
+      <view class="ticket-btn primary" bindtap="saveTicketImage">
+        {{saving ? '生成中...' : '保存票根到相册'}}
+      </view>
+      <view class="ticket-btn ghost" bindtap="onClose">先收进票夹</view>
+    </view>
+  </view>
+</view>
