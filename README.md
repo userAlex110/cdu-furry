@@ -1,83 +1,50 @@
-# :pencil:中大猫谱（笃行猫谱）
+# 成大毛茸茸 · CDU Furry
 
-*——拍照记录校园内猫猫的成长轨迹* :cat::smiley_cat::heart_eyes_cat:
+在成都大学十陵校区遇见一只猫，拍下它，记住它常去的地方。
 
-> **✨ 奶油治愈极简版（双端同步）已上线**：本项目现已同步支持 **微信小程序（`miniprogram/`）** 与 **原生 Android 应用（`android-app/`）**，统一采用「奶油治愈极简风」界面并内置三大核心新体验（30 分钟实时偶遇与防喂撑饱腹条、交互式撸猫安全热力图、复古初见纪念票根）。
-> - 📖 新手完整说明与改版手册：[奶油极简版设计及开发指南.md](./奶油极简版设计及开发指南.md)
-> - 🤖 安卓原生端编译与真机安装指南：[android-app/README.md](./android-app/README.md)
+**Android 第一版 · 本机体验**　[编译安装](android-app/README.md) · [设计指南](docs/design.md) · [项目进度](https://github.com/userAlex110/cdu-furry/issues) · [反馈问题](https://github.com/userAlex110/cdu-furry/issues/new)
 
-## 主要功能
-**猫猫档案**：创建校园猫猫资料档案，猫猫相册，精选瀑布流。
+<p>
+  <img src="docs/screens/campus.png" width="23%" alt="喵地图上的宿舍和教学楼">
+  <img src="docs/screens/location.png" width="23%" alt="模拟定位在12栋附近">
+  <img src="docs/screens/search.png" width="23%" alt="搜索20栋A">
+  <img src="docs/screens/photo.png" width="23%" alt="选猫咪并确认地点">
+</p>
 
-<img src="https://user-images.githubusercontent.com/8966971/212461452-8a99397b-4e0e-4f0c-bdeb-64b0f7170c53.jpg" height = "200"/>
+以上为模拟器截图，使用示例猫咪与模拟定位。公开下载页正在筹备，目前可从源码构建体验版。
 
-**用户交互**：用户可以上传照片，发表留言，点赞照片或反馈信息。
+## 第一次使用
 
-<img src="https://user-images.githubusercontent.com/8966971/212461438-f93a6740-c574-44ae-a2bf-b490ffa6dcfe.jpg" height = "200"/>
+1. **认猫。** 在猫谱按名字、花色或常驻区域找猫，打开档案查看照片与互动记录。
+2. **记一次偶遇。** 首页拍照或点底栏「相册」，选猫咪、确认地点后保存。也可以不标位置。第一次记录可领取纪念票根。
+3. **找一栋楼。** 打开喵地图，输入「12栋」查宿舍，输入「12教」查教学楼。右下角定位按钮只获取一次手机位置。19、20 栋的 A/B 分区由你手选。
+4. **保留回忆。** 在「我的」查看票夹。当前照片会更新本机档案封面，票根可以导出到系统相册。
 
-**丰富功能**：包括拍照识猫，查看科普信息、公告文章等丰富功能。
+### 使用前请留意
 
-<img src="https://user-images.githubusercontent.com/8966971/212461458-ffda9eb6-5862-4846-bd57-09102ec0c84a.jpg" height = "200"/>
+- 内置档案、时间与投喂状态含演示数据。记录只在本机生效，不能据此判断一只猫现在在哪里、是否需要投喂或能否触摸。
+- 图片优先读取拍摄地点。相册可能隐藏 GPS，旧照片只有在主动点「用当前位置」后才会使用手机位置。地图有参考导览图补绘的部分，楼栋结果供确认。
+- 分享前请隐藏精确地点、个人信息和猫咪的隐蔽栖息处。反馈地图问题时，写明楼号和附近地标即可。
 
-**管理后台**：部署完成后，资料管理、照片审核等操作均在小程序端完成。
+## 下一版
 
-<img src="https://user-images.githubusercontent.com/8966971/212461459-d9600a11-f01c-4837-81af-47794c39dd62.jpg" height = "200"/>
+| 方向 | 下一次交付 |
+| --- | --- |
+| [Android 下载网站 #6](https://github.com/userAlex110/cdu-furry/issues/6) | 手机下载页、正式签名包校验、版本说明 |
+| [微信公众号 #7](https://github.com/userAlex110/cdu-furry/issues/7) | 欢迎语、首发稿、投稿与撤稿流程 |
+| [微信小程序 #8](https://github.com/userAlex110/cdu-furry/issues/8) | 从现有工程跑通成大版浏览、选图与地点确认 |
+| [关注与桌面小组件 #9](https://github.com/userAlex110/cdu-furry/issues/9) | 关注喜欢的猫，桌面点头像打开档案 |
+| [徽章设计验证 #10](https://github.com/userAlex110/cdu-furry/issues/10) | 三枚样稿、解锁规则、尺寸与状态验证 |
 
-## 体验一下
-打开微信，扫码或搜索“笃行猫谱”（原名中大猫谱，23年底更名）。
+## 参与开发
 
-<img src="./readme/maopu_duxing.png" height = "150" alt="笃行猫谱菊花码" />
+- [Android 工程](android-app/) 使用 Kotlin 与 Jetpack Compose。[构建和地图数据说明](android-app/README.md)包含真机测试方法。
+- [微信小程序](miniprogram/) 保留上游功能与奶油风界面原型。成大版尚未上线，未与 Android 互通。[工程索引](奶油极简版设计及开发指南.md)列出入口。
+- [云函数](functionsEMAS/) 为原有小程序后端。后续服务方案跟踪 [#3](https://github.com/userAlex110/cdu-furry/issues/3)。
+- 新功能先读[设计指南](docs/design.md)。提交界面改动时，请附小屏截图、空状态、权限拒绝时的表现与验证步骤。不要提交密钥、私人照片或真实定位日志。
 
-### 朋友们的小程序
+## 来源与许可
 
-|小程序|高校|二维码|小程序|高校|二维码|
-|:----:|:----:|:----:|:----:|:----:|:----:|
-|CQGCZY小猫之家|重庆工程职业技术学院|<img src="./readme/maopu_cqgc.jpg" height = "100" />|莲峰猫谱|电子科技大学中山学院|<img src="./readme/maopu_lianfeng.png" height = "100" />|
-|昆院猫谱|昆明学院KMU|<img src="./readme/maopu_kunyuan.jpg" height = "100" />|猫猫家谱|暨南大学|<img src="./readme/maopu_jiapu.jpg" height = "100" />|
-|火大猫谱|火箭军工程大学|<img src="./readme/maopu_huoda.png" height = "100" />|CW猫咪图鉴|重庆外语外事学院|<img src="./readme/maopu_cw.jpg" height = "100" />|
-|龙井是公猫|广东药科大学|<img src="./readme/maopu_longjing.png" height = "100" />|技大喵喵屋|深圳技术大学|<img src="./readme/maopu_jida.jpg" height = "100" />|
-|招财喵谱|上海财经大学|<img src="./readme/maopu_zhaocai.jpg" height = "100" />|崴喵猫谱|山东大学（威海）|<img src="./readme/maopu_weimao.png" height = "100" />|
-|可每猫咪|河海大学|<img src="./readme/maopu_kemei.jpg" height = "100" />|喵汪图鉴|湖南大学|<img src="./readme/maopu_miaowang.jpeg" height = "100" />|
-|青猫图鉴|青岛大学|<img src="./readme/maopu_qingmao.png" height = "100" />|小理猫谱|广州理工学院|<img src="./readme/maopu_xiaoli.jpg" height = "100" />|
-|一喵九鼎图鉴|河南科技大学|<img src="./readme/maopu_jiuding.jpg" height = "100" />|财猫之家|浙江财经大学|<img src="./readme/maopu_caimao.png" height = "100" />|
+本项目基于 [中大猫谱（笃行猫谱）](https://github.com/sysucats/zhongdamaopu) 二次开发，感谢原作者、设计者与志愿者。[上游项目说明与完整致谢](UPSTREAM.md) · [MPL-2.0](LICENSE)
 
-
-如果，你所在校园（/社团/小区...）的猫猫:smile_cat:也盼望拥有一份属于自己的猫猫档案，请你跟随下一章节的指引，为它们部署、发布一份独特的猫谱小程序。
-
-部署完成后，可以邀请你的朋友帮忙管理猫猫信息。我们为此准备了【猫谱-管理员手册】，信息管理无需接触代码。
-
-部署过程中遇到任何问题，可以：
-* 加入猫谱技术交流QQ群：956808218
-* 在GitHub页面提issue
-
-## 资料整理
-|资料名|类型|链接|
-|:----:|:----:|:----:|
-|猫谱-部署文档|文档|https://docs.qq.com/doc/DSE1vd0p3RERvWXJS|
-|猫谱-管理员手册|文档|https://docs.qq.com/doc/DSEl0aENOSEx5cmtE|
-
-# :scroll:部署
-
-:smirk_cat:*无需从零开始，只要一些耐心。*
-
-EMAS版暂时没有录制部署视频，部署流程请参考：[猫谱EMAS版文档](https://docs.qq.com/doc/DSE1vd0p3RERvWXJS)
-
-注：考虑到Laf平台不再维护，迁移到阿里云的EMAS Serverless平台，比较稳定。费用每个月：EMAS后端5元左右，腾讯云COS存照片约5元左右。
-
-# :dancers:开发团队
-
-本项目的开发工作100%用爱发电，特别感谢每一位为此付出的小伙伴。
-
-:computer:代码开发：[Zing22](https://github.com/Zing22)、[Jazon](https://github.com/jxzhn)、[Junius](https://github.com/JunDeer)、[yw](https://github.com/WondrousWisdomcard)、[Lauzeyu](https://github.com/parsifal486)、[Smileye-v](https://github.com/Smileye-v)、[xuannfx](https://github.com/xuannfx)、[LightHouse-1024](https://github.com/LightHouse-1024)、[wloop98](https://github.com/wloop98)
-
-:black_nib:UI设计：蓝卷、[Junius](https://github.com/JunDeer)、[yw](https://github.com/WondrousWisdomcard)、[xuannfx](https://github.com/xuannfx)
-
-:notebook:资料整理：笃行志愿服务队及各校区小伙伴
-
-如果你有新的想法或建议，非常欢迎你在QQ群/issue板块发起讨论，或者提交代码PR。
-
-代码迁移过程非常感谢[maopu-EMAS项目](https://github.com/Smileye-v/maopu-EMAS)。
-
-# :ferris_wheel:开源协议
-
-本项目遵循MPL-2.0开源协议。在此基础上，如果你发布了一份新的猫谱，我们希望你能保留中大猫谱的友情链接。待你的线上版本稳定使用一段时间后，请留言告诉我们将你的友链加到中大猫谱小程序中。
+校区地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。建筑补绘参考[仓库内的成大导览图](android-app/app/src/main/res/drawable-nodpi/cdu_campus_map.jpg)。

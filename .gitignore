@@ -24,6 +24,13 @@ miniprogram/appSecret.js
 *.bak
 functionsEMAS/*.zip
 docs/
+!/docs/
+/docs/*
+!/docs/design.md
+!/docs/tokens.json
+!/docs/screens/
+/docs/screens/*
+!/docs/screens/*.png
 private.*.key
 preview-qrcode.png
 badgeAssets/*
